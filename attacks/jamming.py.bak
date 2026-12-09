@@ -1,0 +1,259 @@
+
+"""
+SAR-Sec FANET — Offline Jamming Simulation
+
+Models synthetic communication impairment and evaluates
+defensive detection and mitigation outcomes.
+
+This module does not transmit radio signals, generate
+interference, or interact with real wireless networks.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, Mapping, Optional
+
+from attacks.attack_base import BaseAttack
+from attacks.attack_models import AttackSeverity, AttackType
+
+
+class JammingSimulationError(RuntimeError):
+    """Raised when jamming simulation execution fails."""
+
+
+class JammingValidationError(ValueError):
+    """Raised when jamming simulation input is invalid."""
+
+
+class JammingAttack(BaseAttack):
+    """Offline model of synthetic FANET communication impairment."""
+
+    ATTACK_TYPE = AttackType.JAMMING
+
+    SEVERITY_COEFFICIENTS = {
+        AttackSeverity.LOW: 0.05,
+        AttackSeverity.MEDIUM: 0.10,
+        AttackSeverity.HIGH: 0.20,
+        AttackSeverity.CRITICAL: 0.30,
+    }
+
+    def __init__(
+        self,
+        configuration: Any,
+        simulation_context: Optional[Dict[str, Any]] = None,
+    ) -> None:
+        super().__init__(configuration, simulation_context)
+        self.results: Dict[str, Any] = {}
+
+    @staticmethod
+    def _validate_nodes(nodes: Any) -> list[str]:
+        if not isinstance(nodes, (list, tuple)) or not nodes:
+            raise JammingValidationError(
+                "'nodes' must be a non-empty list or tuple."
+            )
+
+        validated = []
+
+        for node in nodes:
+            if not isinstance(node, str) or not node.strip():
+                raise JammingValidationError(
+                    "UAV identities must be non-empty strings."
+                )
+            validated.append(node.strip())
+
+        if len(validated) != len(set(validated)):
+            raise JammingValidationError(
+                "UAV identities must be unique."
+            )
+
+        return validated
+
+    @staticmethod
+    def _validate_ratio(name: str, value: Any) -> float:
+        if isinstance(value, bool) or not isinstance(
+            value, (int, float)
+        ):
+            raise JammingValidationError(
+                f"'{name}' must be numeric."
+            )
+
+        value = float(value)
+
+        if not 0.0 <= value <= 1.0:
+            raise JammingValidationError(
+                f"'{name}' must be between 0 and 1."
+            )
+
+        return value
+
+    @staticmethod
+    def _validate_node_results(
+        name: str,
+        value: Any,
+        nodes: list[str],
+    ) -> Dict[str, bool]:
+
+        if value is None:
+            return {}
+
+        if not isinstance(value, Mapping):
+            raise JammingValidationError(
+                f"'{name}' must be a mapping."
+            )
+
+        validated = {}
+
+        for node, outcome in value.items():
+            if node not in nodes:
+                raise JammingValidationError(
+                    f"Unknown UAV identity in '{name}': {node}"
+                )
+
+            if not isinstance(outcome, bool):
+                raise JammingValidationError(
+                    f"'{name}' values must be boolean."
+                )
+
+            validated[node] = outcome
+
+        return validated
+
+    def execute(self) -> Dict[str, Any]:
+        """Evaluate synthetic communication impairment outcomes."""
+
+        try:
+            context = self.simulation_context
+
+            nodes = self._validate_nodes(
+                context.get("nodes")
+            )
+
+            baseline_delivery = self._validate_ratio(
+                "baseline_delivery_ratio",
+                context.get("baseline_delivery_ratio", 0.98),
+            )
+
+            detection = self._validate_node_results(
+                "detection_results",
+                context.get("detection_results"),
+                nodes,
+            )
+
+            mitigation = self._validate_node_results(
+                "mitigation_results",
+                context.get("mitigation_results"),
+                nodes,
+            )
+
+            for node, mitigated in mitigation.items():
+                if mitigated and not detection.get(node, False):
+                    raise JammingValidationError(
+                        f"{node} cannot be mitigated unless detected."
+                    )
+
+            severity = self.configuration.severity
+
+            if severity not in self.SEVERITY_COEFFICIENTS:
+                raise JammingValidationError(
+                    f"Unsupported severity: {severity}"
+                )
+
+            impairment = self.SEVERITY_COEFFICIENTS[severity]
+
+            degraded_delivery = baseline_delivery * (
+                1.0 - impairment
+            )
+
+            packet_loss = 1.0 - degraded_delivery
+
+            detected_nodes = [
+                node for node, detected in detection.items()
+                if detected
+            ]
+
+            detected_count = len(detected_nodes)
+
+            mitigated_count = sum(
+                1 for node in detected_nodes
+                if mitigation.get(node, False)
+            )
+
+            detection_rate = detected_count / len(nodes)
+
+            mitigation_rate = (
+                mitigated_count / detected_count
+                if detected_count else 0.0
+            )
+
+            self.results = {
+                "attack_type": self.ATTACK_TYPE.value,
+                "scenario_id": self.configuration.scenario_id,
+                "severity": severity.value,
+                "participating_nodes": len(nodes),
+                "baseline_delivery_ratio": baseline_delivery,
+                "impairment_coefficient": impairment,
+                "degraded_delivery_ratio": degraded_delivery,
+                "packet_loss_ratio": packet_loss,
+                "communication_availability": degraded_delivery,
+                "detected_nodes": detected_count,
+                "mitigated_nodes": mitigated_count,
+                "detection_rate": detection_rate,
+                "mitigation_rate": mitigation_rate,
+                "metrics_are_synthetic": True,
+            }
+
+            self.record_metric("packet_loss_ratio", packet_loss)
+            self.record_metric(
+                "baseline_packet_loss_ratio",
+                1.0 - baseline_delivery,
+            )
+            self.record_metric(
+                "communication_availability",
+                degraded_delivery,
+            )
+            self.record_metric(
+                "jamming_detection_rate",
+                detection_rate,
+            )
+            self.record_metric(
+                "jamming_mitigation_rate",
+                mitigation_rate,
+            )
+
+            # Not measured by this model. Replace with actual
+            # measurements from the simulation instrumentation.
+            self.record_metric("computational_overhead_ms", 0.0)
+            self.record_metric("communication_overhead_bytes", 0)
+            self.record_metric("energy_consumption_joules", 0.0)
+
+            for node in nodes:
+                self.record_detection(
+                    target_id=node,
+                    detected=detection.get(node, False),
+                    mitigated=mitigation.get(node, False),
+                )
+
+            self.record_event(
+                event_name="JAMMING_IMPAIRMENT_EVALUATED",
+                description=(
+                    "Synthetic communication impairment "
+                    "evaluation completed."
+                ),
+                metadata={
+                    "baseline_delivery_ratio": baseline_delivery,
+                    "degraded_delivery_ratio": degraded_delivery,
+                    "packet_loss_ratio": packet_loss,
+                    "severity_coefficient": impairment,
+                },
+            )
+
+            self.mark_sustained()
+
+            return dict(self.results)
+
+        except JammingValidationError:
+            raise
+        except Exception as exc:
+            raise JammingSimulationError(
+                f"Jamming simulation failed: {exc}"
+            ) from exc

@@ -1,0 +1,302 @@
+
+"""
+SAR-Sec FANET — Offline DoS Simulation
+
+Models synthetic request-load pressure and evaluates defensive
+availability, detection, and mitigation outcomes.
+
+No network traffic is generated and no live service is contacted.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, Mapping, Optional
+
+from attacks.attack_base import BaseAttack
+from attacks.attack_models import AttackType
+
+
+class DoSSimulationError(RuntimeError):
+    """Raised when DoS simulation execution fails."""
+
+
+class DoSValidationError(ValueError):
+    """Raised when DoS simulation input is invalid."""
+
+
+class DoSAttack(BaseAttack):
+    """Offline model of synthetic request-load pressure."""
+
+    ATTACK_TYPE = AttackType.DOS
+
+    def __init__(
+        self,
+        configuration: Any,
+        simulation_context: Optional[Dict[str, Any]] = None,
+    ) -> None:
+        super().__init__(configuration, simulation_context)
+        self.results: Dict[str, Any] = {}
+
+    @staticmethod
+    def _validate_integer(name: str, value: Any) -> int:
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise DoSValidationError(
+                f"'{name}' must be an integer."
+            )
+
+        if value < 0:
+            raise DoSValidationError(
+                f"'{name}' cannot be negative."
+            )
+
+        return value
+
+    @staticmethod
+    def _validate_ratio(name: str, value: Any) -> float:
+        if isinstance(value, bool) or not isinstance(
+            value, (int, float)
+        ):
+            raise DoSValidationError(
+                f"'{name}' must be numeric."
+            )
+
+        ratio = float(value)
+
+        if not 0.0 <= ratio <= 1.0:
+            raise DoSValidationError(
+                f"'{name}' must be between 0.0 and 1.0."
+            )
+
+        return ratio
+
+    @staticmethod
+    def _validate_nodes(nodes: Any) -> list[str]:
+        if not isinstance(nodes, (list, tuple)) or not nodes:
+            raise DoSValidationError(
+                "'nodes' must be a non-empty list or tuple."
+            )
+
+        validated = []
+
+        for node in nodes:
+            if not isinstance(node, str) or not node.strip():
+                raise DoSValidationError(
+                    "Every UAV identity must be a non-empty string."
+                )
+            validated.append(node.strip())
+
+        if len(validated) != len(set(validated)):
+            raise DoSValidationError(
+                "UAV identities must be unique."
+            )
+
+        return validated
+
+    @staticmethod
+    def _validate_node_results(
+        name: str,
+        value: Any,
+        nodes: list[str],
+    ) -> Dict[str, bool]:
+        if value is None:
+            return {}
+
+        if not isinstance(value, Mapping):
+            raise DoSValidationError(
+                f"'{name}' must be a mapping."
+            )
+
+        validated: Dict[str, bool] = {}
+
+        for node, outcome in value.items():
+            if node not in nodes:
+                raise DoSValidationError(
+                    f"Unknown UAV identity in '{name}': {node}"
+                )
+
+            if not isinstance(outcome, bool):
+                raise DoSValidationError(
+                    f"'{name}' values must be boolean."
+                )
+
+            validated[node] = outcome
+
+        return validated
+
+    def execute(self) -> Dict[str, Any]:
+        """Evaluate synthetic request-load and availability outcomes."""
+
+        try:
+            context = self.simulation_context
+
+            nodes = self._validate_nodes(
+                context.get("nodes")
+            )
+
+            total_requests = self._validate_integer(
+                "total_requests",
+                context.get("total_requests"),
+            )
+
+            accepted_requests = self._validate_integer(
+                "accepted_requests",
+                context.get("accepted_requests"),
+            )
+
+            rejected_requests = self._validate_integer(
+                "rejected_requests",
+                context.get("rejected_requests"),
+            )
+
+            if accepted_requests + rejected_requests != total_requests:
+                raise DoSValidationError(
+                    "Accepted and rejected requests must sum "
+                    "to total_requests."
+                )
+
+            baseline_availability = self._validate_ratio(
+                "baseline_availability",
+                context.get("baseline_availability", 0.98),
+            )
+
+            detection_results = self._validate_node_results(
+                "detection_results",
+                context.get("detection_results"),
+                nodes,
+            )
+
+            mitigation_results = self._validate_node_results(
+                "mitigation_results",
+                context.get("mitigation_results"),
+                nodes,
+            )
+
+            for node, mitigated in mitigation_results.items():
+                if mitigated and not detection_results.get(node, False):
+                    raise DoSValidationError(
+                        f"Node {node} cannot be marked mitigated "
+                        "unless it was detected."
+                    )
+
+            request_acceptance_rate = (
+                accepted_requests / total_requests
+                if total_requests else 0.0
+            )
+
+            request_rejection_rate = (
+                rejected_requests / total_requests
+                if total_requests else 0.0
+            )
+
+            # This is a simplified estimate, not measured uptime.
+            estimated_availability = (
+                baseline_availability * request_acceptance_rate
+            )
+
+            detected_nodes = [
+                node
+                for node, detected in detection_results.items()
+                if detected
+            ]
+
+            detected_count = len(detected_nodes)
+
+            mitigated_count = sum(
+                1
+                for node in detected_nodes
+                if mitigation_results.get(node, False)
+            )
+
+            detection_rate = detected_count / len(nodes)
+
+            mitigation_rate = (
+                mitigated_count / detected_count
+                if detected_count else 0.0
+            )
+
+            self.results = {
+                "attack_type": self.ATTACK_TYPE.value,
+                "scenario_id": self.configuration.scenario_id,
+                "participating_nodes": len(nodes),
+                "total_requests": total_requests,
+                "accepted_requests": accepted_requests,
+                "rejected_requests": rejected_requests,
+                "request_acceptance_rate": request_acceptance_rate,
+                "request_rejection_rate": request_rejection_rate,
+                "baseline_availability": baseline_availability,
+                "estimated_availability": estimated_availability,
+                "detected_nodes": detected_count,
+                "mitigated_nodes": mitigated_count,
+                "detection_rate": detection_rate,
+                "mitigation_rate": mitigation_rate,
+                "availability_is_estimated": True,
+                "metrics_are_synthetic": True,
+            }
+
+            self.record_metric(
+                "request_acceptance_rate",
+                request_acceptance_rate,
+            )
+            self.record_metric(
+                "request_rejection_rate",
+                request_rejection_rate,
+            )
+            self.record_metric(
+                "estimated_availability",
+                estimated_availability,
+            )
+            self.record_metric(
+                "dos_detection_rate",
+                detection_rate,
+            )
+            self.record_metric(
+                "dos_mitigation_rate",
+                mitigation_rate,
+            )
+
+            # Not measured by this model. These must be supplied
+            # by simulation instrumentation before thesis analysis.
+            self.record_metric(
+                "computational_overhead_ms",
+                0.0,
+            )
+            self.record_metric(
+                "communication_overhead_bytes",
+                0,
+            )
+            self.record_metric(
+                "energy_consumption_joules",
+                0.0,
+            )
+
+            for node in nodes:
+                self.record_detection(
+                    target_id=node,
+                    detected=detection_results.get(node, False),
+                    mitigated=mitigation_results.get(node, False),
+                )
+
+            self.record_event(
+                event_name="REQUEST_LOAD_EVALUATED",
+                description=(
+                    "Synthetic request-load and service-availability "
+                    "evaluation completed."
+                ),
+                metadata={
+                    "total_requests": total_requests,
+                    "accepted_requests": accepted_requests,
+                    "rejected_requests": rejected_requests,
+                    "estimated_availability": estimated_availability,
+                },
+            )
+
+            self.mark_sustained()
+
+            return dict(self.results)
+
+        except DoSValidationError:
+            raise
+        except Exception as exc:
+            raise DoSSimulationError(
+                f"DoS simulation failed: {exc}"
+            ) from exc

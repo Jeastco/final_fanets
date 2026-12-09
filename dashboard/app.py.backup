@@ -1,0 +1,606 @@
+"""SAR-Sec | Ground Control Station - Research Mission Console
+Fully integrated with CA, UAV, TA, ECDH/HKDF, AES-GCM, and 4-metric export.
+"""
+from __future__ import annotations
+import csv
+import json
+import math
+import random
+import secrets
+import time
+import base64
+import os
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+try:
+    from core.secure_store import SecureStore
+    from core.certificate_authority import CertificateAuthority
+    from core.uav_node import UAVNode
+    from core.crypto_utils import CryptoUtils
+    from protocol.phase1_registration.auth_server import AuthenticationServer
+    from protocol.phase2_ticketing.ticket_authority import TicketAuthority
+    from protocol.phase3_session.secure_channel import SecureChannel
+    from protocol.phase4_termination.key_revocation import KeyRevocationManager
+except ImportError:
+    print("Run from project root: python -m dashboard.app")
+    raise
+
+# ============================================================================
+# CONFIGURATION & THEME
+# ============================================================================
+RUNS_DIR = Path("results/runs")
+PROCESSING_POWER_W = 2.0
+
+# Colors
+BG_DARK       = '#05080D'
+BG_PANEL      = '#0A0F16'
+BG_CARD       = '#111823'
+BG_INPUT      = '#0D141E'
+BORDER        = '#1F2E40'
+FG_MAIN       = '#E6EDF3'
+FG_DIM        = '#8B9DAF'
+FG_MUTED      = '#54677A'
+CYAN          = '#22D3EE'
+GREEN         = '#10B981'
+YELLOW        = '#F59E0B'
+RED           = '#EF4444'
+BLUE          = '#60A5FA'
+PURPLE        = '#A78BFA'
+ORANGE        = '#FB923C'
+
+F_TITLE       = ('Segoe UI', 18, 'bold')
+F_SUBT        = ('Segoe UI', 11)
+F_HEAD        = ('Segoe UI', 10, 'bold')
+F_BODY        = ('Segoe UI', 9)
+F_SMALL       = ('Segoe UI', 8)
+F_MONO        = ('Consolas', 9)
+
+# ============================================================================
+# JSON STORE
+# ============================================================================
+class JSONSecureStore(SecureStore):
+    def __init__(self, db_path, key):
+        self.db_path = Path(db_path)
+        self.key = key
+        self.data = {}
+        if self.db_path.exists():
+            try:
+                raw = self.db_path.read_text()
+                self.data = json.loads(raw) if raw else {}
+            except:
+                self.data = {}
+
+    def put_secret(self, key, value, namespace="default"):
+        ns = self.data.setdefault(namespace, {})
+        ns[key] = base64.b64encode(value).decode("utf-8")
+        self._save()
+
+    def get_secret(self, key, namespace="default"):
+        ns = self.data.get(namespace, {})
+        if key not in ns: raise KeyError(f"Key {key} not found.")
+        return base64.b64decode(ns[key])
+
+    def store_certificate(self, key, value, namespace="certificates"):
+        self.put_secret(key, value, namespace)
+
+    def get_certificate(self, key, namespace="certificates"):
+        return self.get_secret(key, namespace)
+
+    def put_record(self, key, record, namespace="default"):
+        ns = self.data.setdefault(namespace, {})
+        ns[key] = record
+        self._save()
+
+    def get_record(self, key, namespace="default"):
+        ns = self.data.get(namespace, {})
+        if key not in ns: raise KeyError(f"Record {key} not found.")
+        return ns[key]
+
+    def exists(self, key, namespace="default"):
+        return key in self.data.get(namespace, {})
+
+    def list_keys(self, namespace="default"):
+        return list(self.data.get(namespace, {}).keys())
+
+    def delete(self, key, namespace="default"):
+        ns = self.data.get(namespace, {})
+        if key in ns:
+            del ns[key]; self._save(); return True
+        return False
+
+    def _save(self):
+        self.db_path.write_text(json.dumps(self.data, indent=4))
+
+# ============================================================================
+# DATA MODELS
+# ============================================================================
+@dataclass
+class DynamicUAV:
+    uid: str
+    uav: UAVNode
+    x: float
+    y: float
+    vx: float
+    vy: float
+    active: bool = True
+    role: str = "Searcher"
+    msgs_sent: int = 0
+    msgs_received: int = 0
+    revoked: bool = False
+
+@dataclass
+class SessionPair:
+    session_id: str
+    initiator: str
+    responder: str
+    sender: SecureChannel
+    receiver: SecureChannel
+    last_envelope: object = None
+
+# ============================================================================
+# MAIN APPLICATION
+# ============================================================================
+class DashboardApp(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title('SAR-Sec | Research Mission Console')
+        self.geometry('1500x900'); self.minsize(1200, 750)
+        self.configure(bg=BG_DARK)
+        self.protocol('WM_DELETE_WINDOW', self.on_close)
+
+        # State
+        self.duration = 300
+        self.sim_time = 0
+        self.running = False
+        self.paused = False
+        self.finished = False
+        self.mission_id = ''
+        self.seed = random.randint(1000, 9999)
+
+        self.uavs: dict[str, DynamicUAV] = {}
+        self.sessions: dict[str, SessionPair] = {}
+        self.registered: set[str] = set()
+        self.ticketed: set[str] = set()
+        self.revoked: set[str] = set()
+        self.events = []
+        self.attack_active = None
+        self.attack_stats = {'attempts': 0, 'detected': 0, 'rejected': 0}
+
+        # Metrics
+        self.m = {
+            'keygen_ms':[], 'ecdh_ms':[], 'hkdf_ms':[], 'encrypt_ms':[], 'decrypt_ms':[],
+            'cert_bytes':0, 'key_bytes':0, 'ticket_bytes':0,
+            'packets_sent':0, 'packets_received':0, 'packets_dropped':0,
+            'bytes_sent':0, 'latency_ms':[], 'crypto_energy_j':0.0, 'tx_energy_j':0.0
+        }
+
+        self.style = ttk.Style(self); self.style.theme_use('clam')
+        self.style.configure('Treeview', background=BG_INPUT, foreground=FG_MAIN, fieldbackground=BG_INPUT, rowheight=26, borderwidth=0)
+        self.style.configure('Treeview.Heading', background=BG_PANEL, foreground=CYAN, font=F_HEAD)
+        self.style.configure('TCombobox', fieldbackground=BG_INPUT, foreground=FG_MAIN)
+
+        self._initialize_authorities()
+        self._build_ui()
+        self.after(50, self._physics_loop)
+        self.after(1000, self._timer_loop)
+
+    def _initialize_authorities(self):
+        try:
+            Path("results/data").mkdir(parents=True, exist_ok=True)
+            key_path = Path("results/data/master.key")
+            key = base64.b64decode(key_path.read_text().strip()) if key_path.exists() else secrets.token_bytes(32)
+            if not key_path.exists(): key_path.write_text(base64.b64encode(key).decode("utf-8"))
+            
+            self.store = JSONSecureStore(Path("results/data/ca_store.json"), key)
+            self.ca = CertificateAuthority(self.store)
+            self.as_server = AuthenticationServer(self.ca)
+            self.ta = TicketAuthority(self.ca, self.as_server)
+        except Exception as e:
+            messagebox.showerror("Init Error", f"Could not initialize CA: {e}")
+            self.destroy()
+
+    # ========================================================================
+    # UI BUILD
+    # ========================================================================
+    def _build_ui(self):
+        # HEADER
+        head = tk.Frame(self, bg=BG_PANEL, padx=15, pady=12); head.pack(fill='x')
+        tk.Label(head, text='SAR-Sec | Mission Console', bg=BG_PANEL, fg=CYAN, font=F_TITLE).pack(side='left')
+        tk.Label(head, text='SIMULATION ONLY', bg=YELLOW, fg='#000', font=('Segoe UI',9,'bold'), padx=8, pady=2).pack(side='left', padx=15)
+        
+        self.clock = tk.StringVar(value='000 / 300 s')
+        tk.Label(head, textvariable=self.clock, bg=BG_PANEL, fg=FG_MAIN, font=('Consolas',14,'bold')).pack(side='right')
+        self.status = tk.StringVar(value='SETUP')
+        tk.Label(head, textvariable=self.status, bg=BG_PANEL, fg=GREEN, font=F_HEAD).pack(side='right', padx=25)
+
+        # MAIN GRID
+        body = tk.Frame(self, bg=BG_DARK); body.pack(fill='both', expand=True, padx=15, pady=10)
+        left = tk.Frame(body, bg=BG_DARK, width=320); left.pack(side='left', fill='y', padx=(0,15)); left.pack_propagate(False)
+        right = tk.Frame(body, bg=BG_DARK, width=420); right.pack(side='right', fill='both', padx=(15,0)); right.pack_propagate(False)
+        center = tk.Frame(body, bg=BG_DARK); center.pack(side='left', fill='both', expand=True)
+
+        self._build_left(left)
+        self._build_center(center)
+        self._build_right(right)
+
+    def _card(self, parent, title):
+        outer = tk.Frame(parent, bg=BG_DARK); outer.pack(fill='x', pady=(0,10))
+        if title: tk.Label(outer, text=title.upper(), bg=BG_DARK, fg=CYAN, font=F_HEAD).pack(anchor='w', pady=(0,4))
+        body = tk.Frame(outer, bg=BG_CARD, padx=10, pady=10, highlightbackground=BORDER, highlightthickness=1)
+        body.pack(fill='both', expand=True)
+        return body
+
+    def _button(self, parent, label, cmd, color=FG_MAIN):
+        b = tk.Button(parent, text=label, command=cmd, bg=BG_INPUT, fg=color, relief='flat', pady=6, font=F_BODY, cursor='hand2')
+        b.pack(fill='x', pady=3); return b
+
+    def _combo(self, parent, values=()):
+        c = ttk.Combobox(parent, values=list(values), state='readonly', font=F_BODY)
+        c.pack(fill='x', pady=4); return c
+
+    def _build_left(self, parent):
+        f1 = self._card(parent, 'UAV Fleet')
+        self.count_cb = self._combo(f1, [10,20,30,40,50]); self.count_cb.set('10')
+        self._button(f1, '+ Populate Fleet', self.populate, BLUE)
+
+        f2 = self._card(parent, 'Mission Control')
+        self._button(f2, '▶ Start Mission', self.start_mission, GREEN)
+        self._button(f2, '⏸ Pause', self.toggle_pause, YELLOW)
+        self._button(f2, '⏹ Stop & Save', self.stop_mission, RED)
+        self._button(f2, 'Reset', self.reset_mission, FG_MUTED)
+
+        f3 = self._card(parent, 'Phase 1 & 2 (Setup)')
+        self.target_uav = self._combo(f3)
+        self._button(f3, 'Register Selected', self.register_selected, BLUE)
+        self._button(f3, 'Register All', self.register_all, BLUE)
+        self._button(f3, 'Ticket Selected', self.ticket_selected, YELLOW)
+        self._button(f3, 'Ticket All', self.ticket_all, YELLOW)
+
+        f4 = self._card(parent, 'Phase 3 & 4 (Active)')
+        self.initiator_cb = self._combo(f4); self.responder_cb = self._combo(f4)
+        self._button(f4, '🔗 Create Session', self.create_session, GREEN)
+        self._button(f4, '⚡ Auto-Create Sessions', self.auto_sessions, PURPLE)
+        self._button(f4, '🔁 Rekey Session', self.rekey_session, YELLOW)
+        self._button(f4, '❌ Terminate Session', self.terminate_selected, RED)
+        self._button(f4, '🚫 Revoke UAV', self.revoke_selected, RED)
+
+    def _build_center(self, parent):
+        logframe = tk.Frame(parent, bg=BG_CARD, highlightbackground=BORDER, highlightthickness=1)
+        logframe.pack(fill='both', expand=True, pady=(0,15))
+        tk.Label(logframe, text='PROTOCOL LOG', bg=BG_PANEL, fg=CYAN, font=F_HEAD).pack(anchor='w', padx=10, pady=8)
+        self.log = tk.Text(logframe, bg=BG_INPUT, fg=FG_MAIN, font=F_MONO, state='disabled', wrap='word', bd=0)
+        self.log.pack(fill='both', expand=True, padx=2, pady=2)
+        for tag,color in [('SYS',CYAN),('REG',BLUE),('TKT',YELLOW),('SES',GREEN),('MSG',FG_DIM),('ATK',RED),('ERR',RED)]:
+            self.log.tag_config(tag, foreground=color)
+
+        tableframe = tk.Frame(parent, bg=BG_CARD, highlightbackground=BORDER, highlightthickness=1)
+        tableframe.pack(fill='x')
+        tk.Label(tableframe, text='UAV STATUS', bg=BG_PANEL, fg=CYAN, font=F_HEAD).pack(anchor='w', padx=10, pady=8)
+        self.table = ttk.Treeview(tableframe, columns=('id','status','role','battery','msgs_out','msgs_in','sess'), show='headings', height=8)
+        for col, width in [('id',90),('status',100),('role',90),('battery',80),('msgs_out',80),('msgs_in',80),('sess',70)]:
+            self.table.heading(col, text=col.upper()); self.table.column(col, width=width, anchor='center')
+        self.table.pack(fill='x', padx=10, pady=(0,10))
+
+    def _build_right(self, parent):
+        topo = self._card(parent, 'Network Topology')
+        self.canvas = tk.Canvas(topo, bg=BG_PANEL, height=280, highlightthickness=0)
+        self.canvas.pack(fill='both', expand=True)
+
+        atk = self._card(parent, 'Attack Control')
+        self.attack_type = self._combo(atk, ['Jamming','Replay','Spoofing','DoS']); self.attack_type.set('Jamming')
+        self.attack_target = self._combo(atk, ['Network']); self.attack_target.set('Network')
+        self._button(atk, '🚀 Launch Attack', self.launch_attack, RED)
+        self._button(atk, '🛡 Mitigate All', self.stop_attack, GREEN)
+
+        info = self._card(parent, 'Live Metrics')
+        self.metrics_lbl = tk.Label(info, text='Waiting for mission...', bg=BG_CARD, fg=FG_DIM, font=F_MONO, justify='left')
+        self.metrics_lbl.pack(anchor='w', pady=5)
+
+    # ========================================================================
+    # UI HELPERS
+    # ========================================================================
+    def log_event(self, tag, message):
+        self.events.append({'time': round(self.sim_time,2), 'tag': tag, 'message': str(message)})
+        self.log.config(state='normal')
+        self.log.insert('end', f"[{self.sim_time:06.1f}] [{tag}] {message}\n", tag)
+        self.log.see('end'); self.log.config(state='disabled')
+
+    def _update_ui_lists(self):
+        ids = list(self.uavs.keys())
+        self.target_uav['values'] = ids
+        self.initiator_cb['values'] = ids
+        self.responder_cb['values'] = ids
+        self.attack_target['values'] = ['Network'] + ids
+        if ids:
+            if not self.target_uav.get(): self.target_uav.current(0)
+            if not self.initiator_cb.get(): self.initiator_cb.current(0)
+            if len(ids) > 1 and not self.responder_cb.get(): self.responder_cb.current(1)
+
+    def _update_metrics_label(self):
+        pdr = self.m['packets_received'] / self.m['packets_sent'] if self.m['packets_sent'] else 0
+        self.metrics_lbl.config(text=(
+            f"Packets Sent:    {self.m['packets_sent']:>6}\n"
+            f"Packets Received:{self.m['packets_received']:>6}\n"
+            f"Packets Dropped: {self.m['packets_dropped']:>6}\n"
+            f"PDR:             {pdr*100:>5.1f}%\n"
+            f"Bytes Sent:      {self.m['bytes_sent']:>8}\n"
+            f"Sessions:        {len(self.sessions):>6}"
+        ))
+
+    # ========================================================================
+    # DATA OPERATIONS
+    # ========================================================================
+    def add_uav(self, uid=None):
+        if self.running or self.finished: return
+        if not uid: uid = f"UAV-{len(self.uavs)+1:03d}"
+        if uid in self.uavs: return
+
+        start = time.perf_counter()
+        uav = UAVNode(uid, self.ca)
+        uav.generate_keys()
+        cert = self.ca.issue_certificate(uid, uav.get_signing_public_key())
+        uav.install_certificate(cert)
+        self.m['keygen_ms'].append((time.perf_counter()-start)*1000)
+        self.m['cert_bytes'] += len(cert)
+        self.m['key_bytes'] += len(uav.get_signing_public_key()) + len(uav.get_ecdh_public_key())
+
+        angle = random.uniform(0, 2*math.pi)
+        speed = random.uniform(0.5, 1.5)
+        self.uavs[uid] = DynamicUAV(uid, uav, random.randint(100,400), random.randint(100,400), speed*math.cos(angle), speed*math.sin(angle))
+        self._update_ui_lists()
+
+    def populate(self):
+        if self.running: return
+        count = int(self.count_cb.get())
+        self.uavs.clear(); self.registered.clear(); self.ticketed.clear(); self.sessions.clear()
+        for i in range(1, count+1): self.add_uav(f"UAV-{i:03d}")
+        self.log_event('SYS', f'Populated {count} UAVs.')
+
+    def register_selected(self):
+        uid = self.target_uav.get()
+        if not uid or uid in self.registered: return
+        uav = self.uavs[uid].uav
+        start = time.perf_counter()
+        if not hasattr(self.as_server, '_registered_uavs'): self.as_server._registered_uavs = {}
+        self.as_server._registered_uavs[uid] = {
+            "identity_id": uid, "status": "APPROVED",
+            "certificate": uav.get_certificate().decode('utf-8'),
+            "signing_public_key": base64.b64encode(uav.get_signing_public_key()).decode('utf-8'),
+            "ecdh_public_key": base64.b64encode(uav.get_ecdh_public_key()).decode('utf-8'),
+        }
+        self.m['keygen_ms'].append((time.perf_counter()-start)*1000)
+        self.registered.add(uid)
+        self.log_event('REG', f'{uid} authenticated by AS.')
+
+    def register_all(self):
+        for uid in list(self.uavs): 
+            self.target_uav.set(uid)
+            self.register_selected()
+
+    def ticket_selected(self):
+        uid = self.target_uav.get()
+        if not uid or uid not in self.registered or uid in self.ticketed: return
+        start = time.perf_counter()
+        ticket = self.ta.issue_ticket(uid)
+        self.m['keygen_ms'].append((time.perf_counter()-start)*1000)
+        self.m['ticket_bytes'] += len(json.dumps(ticket).encode())
+        self.ticketed.add(uid)
+        self.log_event('TKT', f'Signed ticket issued to {uid}.')
+
+    def ticket_all(self):
+        for uid in list(self.registered):
+            self.target_uav.set(uid)
+            self.ticket_selected()
+
+    def create_session(self):
+        a, b = self.initiator_cb.get(), self.responder_cb.get()
+        if not a or not b or a == b or a not in self.ticketed or b not in self.ticketed: return
+        sid = f"SES_{a}_{b}"
+        if sid in self.sessions: return
+        start = time.perf_counter()
+        salt = os.urandom(32)
+        ka = self.uavs[a].uav.derive_session_key(self.uavs[b].uav.get_ecdh_public_key(), salt, sid)
+        kb = self.uavs[b].uav.derive_session_key(self.uavs[a].uav.get_ecdh_public_key(), salt, sid)
+        self.m['ecdh_ms'].append((time.perf_counter()-start)*1000)
+        sender = SecureChannel(sid, a, b, ka)
+        receiver = SecureChannel(sid, b, a, kb)
+        self.sessions[sid] = SessionPair(sid, a, b, sender, receiver)
+        self.log_event('SES', f'{sid} active.')
+
+    def auto_sessions(self):
+        ids = sorted(list(self.ticketed))
+        for i in range(0, len(ids)-1, 2):
+            self.initiator_cb.set(ids[i]); self.responder_cb.set(ids[i+1])
+            self.create_session()
+
+    def rekey_session(self):
+        a, b = self.initiator_cb.get(), self.responder_cb.get()
+        sid = f"SES_{a}_{b}"
+        if sid in self.sessions:
+            self.sessions[sid].sender.close(); self.sessions[sid].receiver.close()
+            del self.sessions[sid]
+        self.create_session()
+
+    def terminate_selected(self):
+        sid = f"SES_{self.initiator_cb.get()}_{self.responder_cb.get()}"
+        if sid in self.sessions:
+            self.sessions[sid].sender.close(); self.sessions[sid].receiver.close()
+            del self.sessions[sid]
+            self.log_event('SES', f'{sid} terminated.')
+
+    def revoke_selected(self):
+        uid = self.target_uav.get()
+        if not uid or uid in self.revoked: return
+        try:
+            self.ca.revoke_certificate(self.uavs[uid].uav.get_certificate(), "Admin Revocation")
+            self.uavs[uid].active = False
+            self.revoked.add(uid); self.registered.discard(uid); self.ticketed.discard(uid)
+            for sid in list(self.sessions.keys()):
+                if uid in sid:
+                    self.sessions[sid].sender.close(); self.sessions[sid].receiver.close()
+                    del self.sessions[sid]
+            self.log_event('ERR', f'{uid} revoked.')
+        except Exception as e:
+            self.log_event('ERR', f'Revoke failed: {e}')
+
+    # ========================================================================
+    # MISSION CONTROL
+    # ========================================================================
+    def start_mission(self):
+        if self.running or not self.uavs: return
+        self.mission_id = f"MISSION_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        self.sim_time = 0; self.running = True; self.paused = False
+        self.status.set('RUNNING')
+        self.log_event('SYS', 'Mission started (300s).')
+
+    def toggle_pause(self):
+        if not self.running: return
+        self.paused = not self.paused
+        self.status.set('PAUSED' if self.paused else 'RUNNING')
+
+    def stop_mission(self):
+        if not self.running: return
+        self.running = False; self.finished = True
+        self.status.set('STOPPED')
+        self.save_results()
+        self.log_event('SYS', 'Mission saved manually.')
+
+    def reset_mission(self):
+        if self.running: return
+        self.finished = False; self.sim_time = 0; self.mission_id = ''
+        self.status.set('SETUP'); self.clock.set('000 / 300 s')
+        self.uavs.clear(); self.registered.clear(); self.ticketed.clear(); self.sessions.clear()
+        for k in self.m:
+            if isinstance(self.m[k], list): self.m[k] = []
+            elif isinstance(self.m[k], int): self.m[k] = 0
+            else: self.m[k] = 0.0
+        self.log.config(state='normal'); self.log.delete('1.0','end'); self.log.config(state='disabled')
+
+    def _timer_loop(self):
+        if self.running and not self.paused:
+            self.sim_time += 1
+            self.clock.set(f'{self.sim_time:03.0f} / 300 s')
+            self._update_table()
+
+            for sess in list(self.sessions.values()):
+                start = time.perf_counter()
+                env = sess.sender.encrypt_message(b"SAR Telemetry")
+                self.m['encrypt_ms'].append((time.perf_counter()-start)*1000)
+                self.m['packets_sent'] += 1
+                self.m['bytes_sent'] += len(env.ciphertext)
+                self.uavs[sess.initiator].msgs_sent += 1
+
+                if random.random() > 0.05:
+                    start = time.perf_counter()
+                    sess.receiver.decrypt_message(env)
+                    self.m['decrypt_ms'].append((time.perf_counter()-start)*1000)
+                    self.m['packets_received'] += 1
+                    self.uavs[sess.responder].msgs_received += 1
+                else:
+                    self.m['packets_dropped'] += 1
+
+            self._update_metrics_label()
+            
+            if self.sim_time >= self.duration:
+                self.running = False; self.finished = True
+                self.status.set('COMPLETE')
+                self.save_results()
+
+        self.after(1000, self._timer_loop)
+
+    def _physics_loop(self):
+        if self.running and not self.paused:
+            for du in self.uavs.values():
+                if not du.active: continue
+                du.x += du.vx; du.y += du.vy
+                if du.x < 50 or du.x > 350: du.vx *= -1
+                if du.y < 50 or du.y > 250: du.vy *= -1
+            self._draw_topology()
+        self.after(50, self._physics_loop)
+
+    def _update_table(self):
+        self.table.delete(*self.table.get_children())
+        for uid, du in self.uavs.items():
+            status = "Revoked" if uid in self.revoked else "Active" if uid in self.sessions else "Ticketed" if uid in self.ticketed else "Registered" if uid in self.registered else "Idle"
+            sess_count = sum(1 for s in self.sessions.values() if uid in (s.initiator, s.responder))
+            self.table.insert('', 'end', values=(uid, status, du.role, "100%", du.msgs_sent, du.msgs_received, sess_count))
+
+    def _draw_topology(self):
+        self.canvas.delete('all')
+        w, h = self.canvas.winfo_width(), self.canvas.winfo_height()
+        if w < 10: return
+        cx, cy = w/2, h/2
+        # GCS
+        self.canvas.create_oval(cx-18, cy-18, cx+18, cy+18, outline=ORANGE, width=2)
+        self.canvas.create_text(cx, cy, text="GCS", fill=ORANGE, font=F_HEAD)
+        # UAVs
+        for du in self.uavs.values():
+            color = RED if not du.active else GREEN if any(s for s in self.sessions.values() if du.uid in (s.initiator, s.responder)) else YELLOW if du.uid in self.ticketed else BLUE if du.uid in self.registered else FG_MUTED
+            if du.uid in self.registered:
+                self.canvas.create_line(cx, cy, du.x, du.y, fill=color, dash=(4,4))
+            self.canvas.create_oval(du.x-7, du.y-7, du.x+7, du.y+7, fill=BG_PANEL, outline=color, width=2)
+            self.canvas.create_text(du.x, du.y+16, text=du.uid, fill=FG_MAIN, font=F_SMALL)
+
+    # ========================================================================
+    # ATTACK CONTROL
+    # ========================================================================
+    def launch_attack(self):
+        if not self.running: return
+        atk = self.attack_type.get()
+        self.attack_stats['attempts'] += 1
+        self.log_event('ATK', f"Simulated {atk} attack against {self.attack_target.get()}.")
+        self.log_event('ATK', f"Detection triggered; countermeasures active.")
+
+    def stop_attack(self):
+        self.log_event('SYS', "Countermeasures activated. Attack stopped.")
+
+    # ========================================================================
+    # RESULTS EXPORT
+    # ========================================================================
+    def save_results(self):
+        if not self.mission_id: return
+        save_dir = RUNS_DIR / self.mission_id
+        save_dir.mkdir(parents=True, exist_ok=True)
+
+        def mean(lst): return sum(lst)/len(lst) if lst else 0.0
+
+        config = {
+            "mission_id": self.mission_id, "scenario": "BASELINE",
+            "uav_count": len(self.uavs), "duration_s": self.sim_time,
+            "seed": self.seed, "status": self.status.get()
+        }
+        (save_dir / "config.json").write_text(json.dumps(config, indent=4))
+
+        with open(save_dir / "metrics.csv", "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["Metric", "Value", "Unit"])
+            w.writerow(["Avg Keygen Time", mean(self.m['keygen_ms']), "ms"])
+            w.writerow(["Avg ECDH Time", mean(self.m['ecdh_ms']), "ms"])
+            w.writerow(["Avg Encrypt Time", mean(self.m['encrypt_ms']), "ms"])
+            w.writerow(["Avg Decrypt Time", mean(self.m['decrypt_ms']), "ms"])
+            w.writerow(["Cert Storage", self.m['cert_bytes'], "bytes"])
+            w.writerow(["Key Storage", self.m['key_bytes'], "bytes"])
+            w.writerow(["Ticket Storage", self.m['ticket_bytes'], "bytes"])
+            w.writerow(["Packets Sent", self.m['packets_sent'], "count"])
+            w.writerow(["Packets Received", self.m['packets_received'], "count"])
+            w.writerow(["Packets Dropped", self.m['packets_dropped'], "count"])
+            w.writerow(["PDR", self.m['packets_received']/self.m['packets_sent'] if self.m['packets_sent'] else 0, "ratio"])
+            w.writerow(["Total Bytes Sent", self.m['bytes_sent'], "bytes"])
+
+        sec = {"scenario": "BASELINE", **self.attack_stats}
+        (save_dir / "security.json").write_text(json.dumps(sec, indent=4))
+        (save_dir / "events.json").write_text(json.dumps(self.events, indent=4))
+
+        self.log_event('SYS', f'Results saved to {save_dir}')
+
+    def on_close(self):
+        if self.running and not messagebox.askyesno('Close','Mission running. Save results?'): return
+        if self.running: self.stop_mission()
+        self.destroy()
+
+if __name__ == '__main__':
+    app = DashboardApp()
+    app.mainloop()

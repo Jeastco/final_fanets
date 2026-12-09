@@ -1,0 +1,252 @@
+
+"""
+SAR-Sec FANET — Offline Spoofing Simulation
+
+Evaluates synthetic UAV identity-validation outcomes and the
+effectiveness of defensive detection and mitigation.
+
+This module does not generate real forged identities, transmit
+network traffic, or interact with operational UAV systems.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, Mapping, Optional
+
+from attacks.attack_base import BaseAttack
+from attacks.attack_models import AttackType
+
+
+class SpoofingSimulationError(RuntimeError):
+    """Raised when spoofing simulation execution fails."""
+
+
+class SpoofingValidationError(ValueError):
+    """Raised when spoofing simulation input is invalid."""
+
+
+class SpoofingAttack(BaseAttack):
+    """Offline model of identity-spoofing validation outcomes."""
+
+    ATTACK_TYPE = AttackType.SPOOFING
+
+    def __init__(
+        self,
+        configuration: Any,
+        simulation_context: Optional[Dict[str, Any]] = None,
+    ) -> None:
+        super().__init__(configuration, simulation_context)
+        self.results: Dict[str, Any] = {}
+
+    @staticmethod
+    def _validate_nodes(nodes: Any) -> list[str]:
+        if not isinstance(nodes, (list, tuple)) or not nodes:
+            raise SpoofingValidationError(
+                "'nodes' must be a non-empty list or tuple."
+            )
+
+        validated = []
+
+        for node in nodes:
+            if not isinstance(node, str) or not node.strip():
+                raise SpoofingValidationError(
+                    "Every UAV identity must be a non-empty string."
+                )
+            validated.append(node.strip())
+
+        if len(validated) != len(set(validated)):
+            raise SpoofingValidationError(
+                "UAV identities must be unique."
+            )
+
+        return validated
+
+    @staticmethod
+    def _validate_results(
+        name: str,
+        value: Any,
+        valid_keys: set[str],
+    ) -> Dict[str, bool]:
+        if value is None:
+            return {}
+
+        if not isinstance(value, Mapping):
+            raise SpoofingValidationError(
+                f"'{name}' must be a mapping."
+            )
+
+        validated: Dict[str, bool] = {}
+
+        for key, outcome in value.items():
+            if key not in valid_keys:
+                raise SpoofingValidationError(
+                    f"Unknown identity or claim in '{name}': {key}"
+                )
+
+            if not isinstance(outcome, bool):
+                raise SpoofingValidationError(
+                    f"'{name}' values must be boolean."
+                )
+
+            validated[key] = outcome
+
+        return validated
+
+    def execute(self) -> Dict[str, Any]:
+        """Evaluate synthetic identity-validation outcomes."""
+
+        try:
+            context = self.simulation_context
+
+            nodes = self._validate_nodes(
+                context.get("nodes")
+            )
+
+            node_set = set(nodes)
+
+            validation_results = self._validate_results(
+                "identity_validation_results",
+                context.get("identity_validation_results"),
+                node_set,
+            )
+
+            detection_results = self._validate_results(
+                "detection_results",
+                context.get("detection_results"),
+                node_set,
+            )
+
+            mitigation_results = self._validate_results(
+                "mitigation_results",
+                context.get("mitigation_results"),
+                node_set,
+            )
+
+            for node, mitigated in mitigation_results.items():
+                if mitigated and not detection_results.get(node, False):
+                    raise SpoofingValidationError(
+                        f"Node {node} cannot be marked mitigated "
+                        "unless it was detected."
+                    )
+
+            accepted = sum(
+                1 for result in validation_results.values()
+                if result
+            )
+
+            rejected = sum(
+                1 for result in validation_results.values()
+                if not result
+            )
+
+            evaluated = len(validation_results)
+
+            detected_nodes = [
+                node
+                for node, detected in detection_results.items()
+                if detected
+            ]
+
+            detected_count = len(detected_nodes)
+
+            mitigated_count = sum(
+                1
+                for node in detected_nodes
+                if mitigation_results.get(node, False)
+            )
+
+            acceptance_rate = (
+                accepted / evaluated if evaluated else 0.0
+            )
+
+            rejection_rate = (
+                rejected / evaluated if evaluated else 0.0
+            )
+
+            detection_rate = detected_count / len(nodes)
+
+            mitigation_rate = (
+                mitigated_count / detected_count
+                if detected_count else 0.0
+            )
+
+            self.results = {
+                "attack_type": self.ATTACK_TYPE.value,
+                "scenario_id": self.configuration.scenario_id,
+                "participating_nodes": len(nodes),
+                "evaluated_identities": evaluated,
+                "accepted_identities": accepted,
+                "rejected_identities": rejected,
+                "authentication_acceptance_rate": acceptance_rate,
+                "authentication_rejection_rate": rejection_rate,
+                "detected_nodes": detected_count,
+                "mitigated_nodes": mitigated_count,
+                "detection_rate": detection_rate,
+                "mitigation_rate": mitigation_rate,
+                "metrics_are_synthetic": True,
+            }
+
+            self.record_metric(
+                "authentication_acceptance_rate",
+                acceptance_rate,
+            )
+            self.record_metric(
+                "authentication_rejection_rate",
+                rejection_rate,
+            )
+            self.record_metric(
+                "spoofing_detection_rate",
+                detection_rate,
+            )
+            self.record_metric(
+                "spoofing_mitigation_rate",
+                mitigation_rate,
+            )
+
+            # These values are placeholders until measured by
+            # the simulation and instrumentation components.
+            self.record_metric(
+                "computational_overhead_ms",
+                0.0,
+            )
+            self.record_metric(
+                "communication_overhead_bytes",
+                0,
+            )
+            self.record_metric(
+                "energy_consumption_joules",
+                0.0,
+            )
+
+            for node in nodes:
+                self.record_detection(
+                    target_id=node,
+                    detected=detection_results.get(node, False),
+                    mitigated=mitigation_results.get(node, False),
+                )
+
+            self.record_event(
+                event_name="IDENTITY_VALIDATION_EVALUATED",
+                description=(
+                    "Synthetic UAV identity-validation evaluation "
+                    "completed."
+                ),
+                metadata={
+                    "evaluated_identities": evaluated,
+                    "accepted_identities": accepted,
+                    "rejected_identities": rejected,
+                    "detection_rate": detection_rate,
+                    "mitigation_rate": mitigation_rate,
+                },
+            )
+
+            self.mark_sustained()
+
+            return dict(self.results)
+
+        except SpoofingValidationError:
+            raise
+        except Exception as exc:
+            raise SpoofingSimulationError(
+                f"Spoofing simulation failed: {exc}"
+            ) from exc

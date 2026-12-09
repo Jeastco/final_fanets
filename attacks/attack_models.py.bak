@@ -1,0 +1,446 @@
+
+"""
+SAR-Sec FANET
+Attack Simulation Models
+
+Defines common data structures and enumerations for controlled,
+defensive evaluation of SAR-Sec FANET under simulated adversarial
+network conditions.
+
+Supported scenarios:
+    - Jamming
+    - Spoofing
+    - Replay
+    - Denial of Service (DoS)
+    - Sybil
+    - Blackhole
+
+This module contains models only. It does not generate network
+traffic or execute attacks.
+"""
+
+from __future__ import annotations
+
+import time
+import uuid
+
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List, Optional
+
+
+# ============================================================
+# ATTACK TYPES
+# ============================================================
+
+class AttackType(str, Enum):
+    JAMMING = "JAMMING"
+    SPOOFING = "SPOOFING"
+    REPLAY = "REPLAY"
+    DOS = "DOS"
+    SYBIL = "SYBIL"
+    BLACKHOLE = "BLACKHOLE"
+
+
+# ============================================================
+# ATTACK LIFECYCLE
+# ============================================================
+
+class AttackStatus(str, Enum):
+    IDLE = "IDLE"
+    RAMPING = "RAMPING"
+    SUSTAINED = "SUSTAINED"
+    MITIGATING = "MITIGATING"
+    RECOVERED = "RECOVERED"
+    FAILED = "FAILED"
+    COMPLETED = "COMPLETED"
+
+
+# ============================================================
+# SEVERITY LEVELS
+# ============================================================
+
+class AttackSeverity(str, Enum):
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+    CRITICAL = "CRITICAL"
+
+
+# ============================================================
+# DETECTION STATUS
+# ============================================================
+
+class DetectionStatus(str, Enum):
+    NOT_DETECTED = "NOT_DETECTED"
+    DETECTED = "DETECTED"
+    MITIGATION_TRIGGERED = "MITIGATION_TRIGGERED"
+    MITIGATED = "MITIGATED"
+    FALSE_POSITIVE = "FALSE_POSITIVE"
+
+
+# ============================================================
+# ATTACK MODEL EXCEPTIONS
+# ============================================================
+
+class AttackModelError(Exception):
+    """Base exception for attack model errors."""
+
+
+class AttackValidationError(AttackModelError):
+    """Raised when an attack model contains invalid data."""
+
+
+# ============================================================
+# ATTACK CONFIGURATION
+# ============================================================
+
+@dataclass(frozen=True)
+class AttackConfiguration:
+    """
+    Describes a controlled attack scenario.
+
+    Parameters are simulation metadata, not real-world
+    attack execution instructions.
+    """
+
+    attack_type: AttackType
+
+    scenario_id: str
+
+    severity: AttackSeverity = AttackSeverity.MEDIUM
+
+    duration_seconds: float = 60.0
+
+    target_count: int = 1
+
+    enabled: bool = True
+
+    parameters: Dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+
+        if not isinstance(self.attack_type, AttackType):
+            raise AttackValidationError(
+                "attack_type must be an AttackType."
+            )
+
+        if not isinstance(self.scenario_id, str) or not self.scenario_id.strip():
+            raise AttackValidationError(
+                "scenario_id is required."
+            )
+
+        if not isinstance(self.severity, AttackSeverity):
+            raise AttackValidationError(
+                "severity must be an AttackSeverity."
+            )
+
+        if (
+            isinstance(self.duration_seconds, bool)
+            or not isinstance(self.duration_seconds, (int, float))
+            or self.duration_seconds <= 0
+        ):
+            raise AttackValidationError(
+                "duration_seconds must be a positive number."
+            )
+
+        if (
+            isinstance(self.target_count, bool)
+            or not isinstance(self.target_count, int)
+            or self.target_count < 1
+        ):
+            raise AttackValidationError(
+                "target_count must be a positive integer."
+            )
+
+        if not isinstance(self.enabled, bool):
+            raise AttackValidationError(
+                "enabled must be boolean."
+            )
+
+        if not isinstance(self.parameters, dict):
+            raise AttackValidationError(
+                "parameters must be a dictionary."
+            )
+
+
+# ============================================================
+# ATTACK EVENT
+# ============================================================
+
+@dataclass
+class AttackEvent:
+    """
+    Represents an event recorded during an attack simulation.
+    """
+
+    attack_type: AttackType
+
+    scenario_id: str
+
+    event_name: str
+
+    timestamp: float = field(default_factory=time.time)
+
+    event_id: str = field(
+        default_factory=lambda: str(uuid.uuid4())
+    )
+
+    source_id: Optional[str] = None
+
+    target_id: Optional[str] = None
+
+    severity: AttackSeverity = AttackSeverity.MEDIUM
+
+    status: AttackStatus = AttackStatus.IDLE
+
+    description: str = ""
+
+    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+
+        if not isinstance(self.attack_type, AttackType):
+            raise AttackValidationError(
+                "Invalid attack type."
+            )
+
+        if not isinstance(self.scenario_id, str) or not self.scenario_id.strip():
+            raise AttackValidationError(
+                "scenario_id is required."
+            )
+
+        if not isinstance(self.event_name, str) or not self.event_name.strip():
+            raise AttackValidationError(
+                "event_name is required."
+            )
+
+        if not isinstance(self.severity, AttackSeverity):
+            raise AttackValidationError(
+                "Invalid severity."
+            )
+
+        if not isinstance(self.status, AttackStatus):
+            raise AttackValidationError(
+                "Invalid attack status."
+            )
+
+        if not isinstance(self.metadata, dict):
+            raise AttackValidationError(
+                "metadata must be a dictionary."
+            )
+
+
+# ============================================================
+# ATTACK RESULT
+# ============================================================
+
+@dataclass
+class AttackResult:
+    """
+    Stores the outcome of a controlled attack scenario.
+
+    Results support later statistical analysis and comparison
+    between baseline and security-enabled experiments.
+    """
+
+    scenario_id: str
+
+    attack_type: AttackType
+
+    success: bool
+
+    started_at: float
+
+    completed_at: float
+
+    status: AttackStatus
+
+    detection_status: DetectionStatus = DetectionStatus.NOT_DETECTED
+
+    affected_nodes: int = 0
+
+    detected_events: int = 0
+
+    mitigated_events: int = 0
+
+    recovery_time_seconds: float = 0.0
+
+    packet_loss_ratio: float = 0.0
+
+    computational_overhead_ms: float = 0.0
+
+    communication_overhead_bytes: int = 0
+
+    energy_consumption_joules: float = 0.0
+
+    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    result_id: str = field(
+        default_factory=lambda: str(uuid.uuid4())
+    )
+
+    def __post_init__(self):
+
+        if not isinstance(self.scenario_id, str) or not self.scenario_id.strip():
+            raise AttackValidationError(
+                "scenario_id is required."
+            )
+
+        if not isinstance(self.attack_type, AttackType):
+            raise AttackValidationError(
+                "Invalid attack type."
+            )
+
+        if not isinstance(self.success, bool):
+            raise AttackValidationError(
+                "success must be boolean."
+            )
+
+        if not isinstance(self.status, AttackStatus):
+            raise AttackValidationError(
+                "Invalid result status."
+            )
+
+        if not isinstance(self.detection_status, DetectionStatus):
+            raise AttackValidationError(
+                "Invalid detection status."
+            )
+
+        if self.completed_at < self.started_at:
+            raise AttackValidationError(
+                "completed_at cannot precede started_at."
+            )
+
+        if self.affected_nodes < 0:
+            raise AttackValidationError(
+                "affected_nodes cannot be negative."
+            )
+
+        if self.detected_events < 0 or self.mitigated_events < 0:
+            raise AttackValidationError(
+                "Event counts cannot be negative."
+            )
+
+        if self.mitigated_events > self.detected_events:
+            raise AttackValidationError(
+                "Mitigated events cannot exceed detected events."
+            )
+
+        if not 0.0 <= self.packet_loss_ratio <= 1.0:
+            raise AttackValidationError(
+                "packet_loss_ratio must be between 0 and 1."
+            )
+
+        numeric_metrics = (
+            self.recovery_time_seconds,
+            self.computational_overhead_ms,
+            self.energy_consumption_joules,
+        )
+
+        if any(value < 0 for value in numeric_metrics):
+            raise AttackValidationError(
+                "Performance metrics cannot be negative."
+            )
+
+        if self.communication_overhead_bytes < 0:
+            raise AttackValidationError(
+                "Communication overhead cannot be negative."
+            )
+
+        if not isinstance(self.metadata, dict):
+            raise AttackValidationError(
+                "metadata must be a dictionary."
+            )
+
+    @property
+    def duration_seconds(self) -> float:
+        return self.completed_at - self.started_at
+
+    @property
+    def detection_rate(self) -> float:
+        """
+        Detection rate based on affected nodes.
+
+        Returns zero when no nodes were affected.
+        """
+
+        if self.affected_nodes == 0:
+            return 0.0
+
+        return min(
+            self.detected_events / self.affected_nodes,
+            1.0,
+        )
+
+    @property
+    def mitigation_rate(self) -> float:
+
+        if self.detected_events == 0:
+            return 0.0
+
+        return (
+            self.mitigated_events / self.detected_events
+        )
+
+    def to_dict(self) -> Dict[str, Any]:
+
+        return {
+            "result_id": self.result_id,
+            "scenario_id": self.scenario_id,
+            "attack_type": self.attack_type.value,
+            "success": self.success,
+            "started_at": self.started_at,
+            "completed_at": self.completed_at,
+            "duration_seconds": self.duration_seconds,
+            "status": self.status.value,
+            "detection_status": self.detection_status.value,
+            "affected_nodes": self.affected_nodes,
+            "detected_events": self.detected_events,
+            "mitigated_events": self.mitigated_events,
+            "detection_rate": self.detection_rate,
+            "mitigation_rate": self.mitigation_rate,
+            "recovery_time_seconds": self.recovery_time_seconds,
+            "packet_loss_ratio": self.packet_loss_ratio,
+            "computational_overhead_ms": self.computational_overhead_ms,
+            "communication_overhead_bytes": self.communication_overhead_bytes,
+            "energy_consumption_joules": self.energy_consumption_joules,
+            "metadata": dict(self.metadata),
+        }
+
+
+# ============================================================
+# ATTACK SUMMARY
+# ============================================================
+
+@dataclass
+class AttackSummary:
+    """
+    Aggregated attack simulation statistics.
+    """
+
+    total_scenarios: int = 0
+
+    completed_scenarios: int = 0
+
+    failed_scenarios: int = 0
+
+    detected_scenarios: int = 0
+
+    mitigated_scenarios: int = 0
+
+    results: List[AttackResult] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]:
+
+        return {
+            "total_scenarios": self.total_scenarios,
+            "completed_scenarios": self.completed_scenarios,
+            "failed_scenarios": self.failed_scenarios,
+            "detected_scenarios": self.detected_scenarios,
+            "mitigated_scenarios": self.mitigated_scenarios,
+            "results": [
+                result.to_dict()
+                for result in self.results
+            ],
+        }

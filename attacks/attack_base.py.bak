@@ -1,0 +1,555 @@
+
+"""
+SAR-Sec FANET
+Base Attack Simulation Module
+
+Provides the abstract foundation for controlled adversarial
+simulation scenarios.
+
+All scenario implementations must inherit from BaseAttack.
+
+This module does not perform real-world network attacks.
+It provides lifecycle management and simulation event recording.
+"""
+
+from __future__ import annotations
+
+import threading
+import time
+import uuid
+
+from abc import ABC, abstractmethod
+from typing import Any, Dict, List, Optional
+
+from attacks.attack_models import (
+    AttackConfiguration,
+    AttackEvent,
+    AttackResult,
+    AttackType,
+    AttackStatus,
+    AttackSeverity,
+    DetectionStatus,
+    AttackValidationError,
+)
+
+
+# ============================================================
+# EXCEPTIONS
+# ============================================================
+
+class BaseAttackError(Exception):
+    """Base exception for attack simulation operations."""
+
+
+class AttackInitializationError(BaseAttackError):
+    """Raised when an attack cannot be initialized."""
+
+
+class AttackLifecycleError(BaseAttackError):
+    """Raised when an invalid lifecycle transition is attempted."""
+
+
+class AttackExecutionError(BaseAttackError):
+    """Raised when simulation execution fails."""
+
+
+# ============================================================
+# BASE ATTACK CLASS
+# ============================================================
+
+class BaseAttack(ABC):
+    """
+    Abstract base class for all SAR-Sec FANET attack scenarios.
+
+    Lifecycle:
+
+        IDLE
+          |
+        RAMPING
+          |
+        SUSTAINED
+          |
+        MITIGATING
+          |
+        RECOVERED
+
+    FAILED and COMPLETED are terminal execution outcomes.
+
+    Subclasses implement the scenario-specific simulation logic.
+    """
+
+    ATTACK_TYPE: Optional[AttackType] = None
+
+    VALID_TRANSITIONS = {
+
+        AttackStatus.IDLE: {
+            AttackStatus.RAMPING,
+            AttackStatus.FAILED,
+        },
+
+        AttackStatus.RAMPING: {
+            AttackStatus.SUSTAINED,
+            AttackStatus.MITIGATING,
+            AttackStatus.FAILED,
+        },
+
+        AttackStatus.SUSTAINED: {
+            AttackStatus.MITIGATING,
+            AttackStatus.RECOVERED,
+            AttackStatus.FAILED,
+        },
+
+        AttackStatus.MITIGATING: {
+            AttackStatus.RECOVERED,
+            AttackStatus.FAILED,
+        },
+
+        AttackStatus.RECOVERED: {
+            AttackStatus.COMPLETED,
+        },
+
+        AttackStatus.FAILED: set(),
+
+        AttackStatus.COMPLETED: set(),
+    }
+
+    def __init__(
+        self,
+        configuration: AttackConfiguration,
+        simulation_context: Optional[Dict[str, Any]] = None,
+    ):
+
+        if not isinstance(configuration, AttackConfiguration):
+            raise AttackInitializationError(
+                "A valid AttackConfiguration is required."
+            )
+
+        if (
+            self.ATTACK_TYPE is not None
+            and configuration.attack_type != self.ATTACK_TYPE
+        ):
+            raise AttackInitializationError(
+                f"Expected {self.ATTACK_TYPE.value}, "
+                f"received {configuration.attack_type.value}."
+            )
+
+        if not configuration.enabled:
+            raise AttackInitializationError(
+                "Cannot initialize a disabled attack scenario."
+            )
+
+        if simulation_context is not None and not isinstance(
+            simulation_context, dict
+        ):
+            raise AttackInitializationError(
+                "simulation_context must be a dictionary."
+            )
+
+        self.configuration = configuration
+
+        self.simulation_context = (
+            simulation_context or {}
+        )
+
+        self.attack_id = str(uuid.uuid4())
+
+        self.status = AttackStatus.IDLE
+
+        self.created_at = time.time()
+
+        self.started_at: Optional[float] = None
+
+        self.completed_at: Optional[float] = None
+
+        self._events: List[AttackEvent] = []
+
+        self._metrics: Dict[str, Any] = {}
+
+        self._detected_events = 0
+
+        self._mitigated_events = 0
+
+        self._affected_nodes = set()
+
+        self._detection_status = DetectionStatus.NOT_DETECTED
+
+        self._execution_lock = threading.RLock()
+
+        self._failure_reason: Optional[str] = None
+
+        self._success = False
+
+    # ========================================================
+    # ABSTRACT INTERFACE
+    # ========================================================
+
+    @abstractmethod
+    def execute(self) -> Dict[str, Any]:
+        """
+        Execute the scenario-specific simulation.
+
+        Subclasses must implement this method.
+
+        The method must return a dictionary containing
+        scenario execution information.
+        """
+        raise NotImplementedError
+
+    # ========================================================
+    # LIFECYCLE MANAGEMENT
+    # ========================================================
+
+    def transition_to(self, new_status: AttackStatus) -> None:
+
+        if not isinstance(new_status, AttackStatus):
+            raise AttackLifecycleError(
+                "Invalid attack lifecycle status."
+            )
+
+        with self._execution_lock:
+
+            allowed = self.VALID_TRANSITIONS.get(
+                self.status,
+                set(),
+            )
+
+            if new_status not in allowed:
+                raise AttackLifecycleError(
+                    f"Invalid transition: "
+                    f"{self.status.value} -> {new_status.value}"
+                )
+
+            self.status = new_status
+
+            self.record_event(
+                event_name=f"STATUS_{new_status.value}",
+                description=(
+                    f"Attack lifecycle changed to {new_status.value}."
+                ),
+            )
+
+    def start(self) -> None:
+
+        with self._execution_lock:
+
+            if self.started_at is not None:
+                raise AttackLifecycleError(
+                    "Attack execution has already started."
+                )
+
+            self.started_at = time.time()
+
+            self.transition_to(AttackStatus.RAMPING)
+
+    def mark_sustained(self) -> None:
+
+        self.transition_to(AttackStatus.SUSTAINED)
+
+    def begin_mitigation(self) -> None:
+
+        self.transition_to(AttackStatus.MITIGATING)
+
+    def recover(self) -> None:
+
+        self.transition_to(AttackStatus.RECOVERED)
+
+    def complete(self) -> None:
+
+        with self._execution_lock:
+
+            if self.status != AttackStatus.RECOVERED:
+                raise AttackLifecycleError(
+                    "An attack must recover before completion."
+                )
+
+            self.completed_at = time.time()
+
+            self.transition_to(AttackStatus.COMPLETED)
+
+    def fail(self, reason: str) -> None:
+
+        if not isinstance(reason, str) or not reason.strip():
+            raise AttackLifecycleError(
+                "Failure reason is required."
+            )
+
+        with self._execution_lock:
+
+            if self.status in (
+                AttackStatus.FAILED,
+                AttackStatus.COMPLETED,
+            ):
+                raise AttackLifecycleError(
+                    "Cannot change a terminal attack state."
+                )
+
+            self._failure_reason = reason
+
+            self.completed_at = time.time()
+
+            self.transition_to(AttackStatus.FAILED)
+
+    # ========================================================
+    # EVENT RECORDING
+    # ========================================================
+
+    def record_event(
+        self,
+        event_name: str,
+        description: str = "",
+        source_id: Optional[str] = None,
+        target_id: Optional[str] = None,
+        severity: Optional[AttackSeverity] = None,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> AttackEvent:
+
+        if not isinstance(event_name, str) or not event_name.strip():
+            raise AttackValidationError(
+                "Event name is required."
+            )
+
+        event = AttackEvent(
+            attack_type=self.configuration.attack_type,
+            scenario_id=self.configuration.scenario_id,
+            event_name=event_name,
+            source_id=source_id,
+            target_id=target_id,
+            severity=severity or self.configuration.severity,
+            status=self.status,
+            description=description,
+            metadata=metadata or {},
+        )
+
+        with self._execution_lock:
+            self._events.append(event)
+
+        return event
+
+    def get_events(self) -> List[AttackEvent]:
+
+        with self._execution_lock:
+            return list(self._events)
+
+    # ========================================================
+    # DEFENSIVE OUTCOME RECORDING
+    # ========================================================
+
+    def record_detection(
+        self,
+        target_id: str,
+        detected: bool = True,
+        mitigated: bool = False,
+    ) -> None:
+
+        if not isinstance(target_id, str) or not target_id.strip():
+            raise AttackValidationError(
+                "Target ID is required."
+            )
+
+        if not isinstance(detected, bool) or not isinstance(mitigated, bool):
+            raise AttackValidationError(
+                "Detection and mitigation flags must be boolean."
+            )
+
+        if mitigated and not detected:
+            raise AttackValidationError(
+                "An event cannot be mitigated unless detected."
+            )
+
+        with self._execution_lock:
+
+            if detected:
+                self._detected_events += 1
+
+            if mitigated:
+                self._mitigated_events += 1
+
+            self._affected_nodes.add(target_id)
+
+            if mitigated:
+                self._detection_status = DetectionStatus.MITIGATED
+
+            elif detected:
+                self._detection_status = DetectionStatus.DETECTED
+
+            self.record_event(
+                event_name="DEFENSIVE_OUTCOME",
+                description="Defensive evaluation outcome recorded.",
+                target_id=target_id,
+                metadata={
+                    "detected": detected,
+                    "mitigated": mitigated,
+                },
+            )
+
+    # ========================================================
+    # METRIC COLLECTION
+    # ========================================================
+
+    def record_metric(
+        self,
+        name: str,
+        value: Any,
+    ) -> None:
+
+        if not isinstance(name, str) or not name.strip():
+            raise AttackValidationError(
+                "Metric name is required."
+            )
+
+        with self._execution_lock:
+            self._metrics[name] = value
+
+    def get_metrics(self) -> Dict[str, Any]:
+
+        with self._execution_lock:
+            return dict(self._metrics)
+
+    # ========================================================
+    # EXECUTION WRAPPER
+    # ========================================================
+
+    def run(self) -> Dict[str, Any]:
+        """
+        Execute the attack scenario with lifecycle handling.
+
+        Scenario implementations should use execute() and
+        the lifecycle methods provided by this class.
+        """
+
+        with self._execution_lock:
+
+            if self.status != AttackStatus.IDLE:
+                raise AttackLifecycleError(
+                    "Scenario can only run once."
+                )
+
+            try:
+
+                self.start()
+
+                execution_output = self.execute()
+
+                if not isinstance(execution_output, dict):
+                    raise AttackExecutionError(
+                        "execute() must return a dictionary."
+                    )
+
+                # A scenario may recover itself after its
+                # simulated defensive evaluation.
+                if self.status in (
+                    AttackStatus.RAMPING,
+                    AttackStatus.SUSTAINED,
+                    AttackStatus.MITIGATING,
+                ):
+                    self.recover()
+
+                if self.status == AttackStatus.RECOVERED:
+                    self.complete()
+
+                self._success = True
+
+                return {
+                    "attack_id": self.attack_id,
+                    "scenario_id": self.configuration.scenario_id,
+                    "attack_type": self.configuration.attack_type.value,
+                    "status": self.status.value,
+                    "success": self._success,
+                    "execution_output": execution_output,
+                    "metrics": self.get_metrics(),
+                    "event_count": len(self._events),
+                }
+
+            except Exception as exc:
+
+                if self.status not in (
+                    AttackStatus.FAILED,
+                    AttackStatus.COMPLETED,
+                ):
+                    self.fail(str(exc))
+
+                raise AttackExecutionError(
+                    f"Scenario {self.configuration.scenario_id} "
+                    f"failed: {exc}"
+                ) from exc
+
+    # ========================================================
+    # RESULT GENERATION
+    # ========================================================
+
+    def get_result(self) -> AttackResult:
+
+        with self._execution_lock:
+
+            if self.started_at is None or self.completed_at is None:
+                raise AttackLifecycleError(
+                    "Cannot generate a result before execution ends."
+                )
+
+            metrics = self._metrics
+
+            detection_status = self._detection_status
+
+            if (
+                self._detected_events > 0
+                and self._mitigated_events == self._detected_events
+            ):
+                detection_status = DetectionStatus.MITIGATED
+
+            return AttackResult(
+                scenario_id=self.configuration.scenario_id,
+                attack_type=self.configuration.attack_type,
+                success=self._success,
+                started_at=self.started_at,
+                completed_at=self.completed_at,
+                status=self.status,
+                detection_status=detection_status,
+                affected_nodes=len(self._affected_nodes),
+                detected_events=self._detected_events,
+                mitigated_events=self._mitigated_events,
+                recovery_time_seconds=metrics.get(
+                    "recovery_time_seconds", 0.0
+                ),
+                packet_loss_ratio=metrics.get(
+                    "packet_loss_ratio", 0.0
+                ),
+                computational_overhead_ms=metrics.get(
+                    "computational_overhead_ms", 0.0
+                ),
+                communication_overhead_bytes=metrics.get(
+                    "communication_overhead_bytes", 0
+                ),
+                energy_consumption_joules=metrics.get(
+                    "energy_consumption_joules", 0.0
+                ),
+                metadata={
+                    "attack_id": self.attack_id,
+                    "severity": self.configuration.severity.value,
+                    "failure_reason": self._failure_reason,
+                    "metrics": dict(metrics),
+                },
+            )
+
+    # ========================================================
+    # STATUS AND STATISTICS
+    # ========================================================
+
+    def get_status(self) -> Dict[str, Any]:
+
+        with self._execution_lock:
+
+            return {
+                "attack_id": self.attack_id,
+                "scenario_id": self.configuration.scenario_id,
+                "attack_type": self.configuration.attack_type.value,
+                "status": self.status.value,
+                "created_at": self.created_at,
+                "started_at": self.started_at,
+                "completed_at": self.completed_at,
+                "success": self._success,
+                "failure_reason": self._failure_reason,
+                "event_count": len(self._events),
+                "affected_nodes": len(self._affected_nodes),
+                "detected_events": self._detected_events,
+                "mitigated_events": self._mitigated_events,
+            }

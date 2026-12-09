@@ -1,0 +1,458 @@
+
+"""
+SAR-Sec FANET — Offline Simulation Attack Adapter.
+
+Connects the approved synthetic attack models to SimulationContext.
+Attack execution is kept separate from protocol detection/mitigation.
+No operational UAV, radio, or external network interaction is intended.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import asdict, is_dataclass
+from datetime import date, datetime
+from enum import Enum
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional
+
+from attacks.attack_simulator import (
+    AttackSimulator,
+    AttackSimulatorError,
+    AttackSimulatorValidationError,
+)
+from attacks.attack_config import AttackScenarioRegistry
+from attacks.attack_models import AttackType
+from simulation.simulation_context import SimulationContext, SimulationStatus
+
+
+class AttackAdapterError(RuntimeError):
+    """Raised when attack adapter execution fails."""
+
+
+class AttackAdapterValidationError(ValueError):
+    """Raised when attack adapter input is invalid."""
+
+
+def _to_json_safe(value: Any) -> Any:
+    """Convert model output into JSON-compatible values."""
+
+    if value is None or isinstance(value, (str, int, bool)):
+        return value
+
+    if isinstance(value, float):
+        return value if value == value and abs(value) != float("inf") else None
+
+    if isinstance(value, Enum):
+        return value.value
+
+    if isinstance(value, (datetime, date)):
+        return value.isoformat()
+
+    if isinstance(value, Path):
+        return str(value)
+
+    if is_dataclass(value):
+        return _to_json_safe(asdict(value))
+
+    if isinstance(value, Mapping):
+        return {
+            str(key): _to_json_safe(item)
+            for key, item in value.items()
+        }
+
+    if isinstance(value, (list, tuple, set)):
+        return [_to_json_safe(item) for item in value]
+
+    if hasattr(value, "to_dict") and callable(value.to_dict):
+        return _to_json_safe(value.to_dict())
+
+    return repr(value)
+
+
+class AttackAdapter:
+    """Integrates synthetic attack models with the simulation engine."""
+
+    SUPPORTED_ATTACK_TYPES = frozenset({
+        AttackType.JAMMING,
+        AttackType.SPOOFING,
+        AttackType.REPLAY,
+        AttackType.DOS,
+    })
+
+    def __init__(
+        self,
+        context: SimulationContext,
+        attack_simulator: AttackSimulator,
+        scenario_registry: Optional[AttackScenarioRegistry] = None,
+        collect_events: bool = True,
+        collect_metrics: bool = True,
+    ) -> None:
+
+        if not isinstance(context, SimulationContext):
+            raise AttackAdapterValidationError(
+                "context must be a SimulationContext."
+            )
+
+        if not isinstance(attack_simulator, AttackSimulator):
+            raise AttackAdapterValidationError(
+                "attack_simulator must be an AttackSimulator."
+            )
+
+        registry = scenario_registry or attack_simulator.scenario_registry
+
+        if not isinstance(registry, AttackScenarioRegistry):
+            raise AttackAdapterValidationError(
+                "scenario_registry must be an AttackScenarioRegistry."
+            )
+
+        if registry is not attack_simulator.scenario_registry:
+            raise AttackAdapterValidationError(
+                "Adapter and simulator must share the same registry."
+            )
+
+        self.context = context
+        self.attack_simulator = attack_simulator
+        self.scenario_registry = registry
+        self.collect_events = bool(collect_events)
+        self.collect_metrics = bool(collect_metrics)
+
+        self.results: List[Dict[str, Any]] = []
+        self.execution_errors: List[Dict[str, str]] = []
+
+        self._validate_configuration()
+
+    def _validate_configuration(self) -> None:
+        for scenario in self.scenario_registry.get_all():
+
+            if scenario.attack_type not in self.SUPPORTED_ATTACK_TYPES:
+                raise AttackAdapterValidationError(
+                    f"Unsupported attack type: {scenario.attack_type}"
+                )
+
+            scenario_end = (
+                scenario.start_time_seconds + scenario.duration_seconds
+            )
+
+            if scenario_end > (
+                self.attack_simulator.simulation_config
+                .simulation_duration_seconds
+            ):
+                raise AttackAdapterValidationError(
+                    f"Scenario exceeds simulation duration: "
+                    f"{scenario.scenario_id}"
+                )
+
+    def _ensure_context_ready(self) -> None:
+        if self.context.status not in (
+            SimulationStatus.INITIALIZED,
+            SimulationStatus.RUNNING,
+        ):
+            raise AttackAdapterError(
+                "Simulation context must be INITIALIZED or RUNNING."
+            )
+
+        if not self.context.nodes:
+            raise AttackAdapterError(
+                "Simulation context contains no initialized UAV nodes."
+            )
+
+    def get_scenario(self, scenario_id: str):
+        if not isinstance(scenario_id, str) or not scenario_id.strip():
+            raise AttackAdapterValidationError(
+                "scenario_id must be a non-empty string."
+            )
+
+        scenario = self.scenario_registry.get(scenario_id)
+
+        if scenario is None:
+            raise AttackAdapterValidationError(
+                f"Scenario not found: {scenario_id}"
+            )
+
+        if not scenario.enabled:
+            raise AttackAdapterValidationError(
+                f"Scenario is disabled: {scenario_id}"
+            )
+
+        return scenario
+
+    def _prepare_scenario_context(self, scenario_id: str) -> Dict[str, Any]:
+        return {
+            "simulation_id": self.context.simulation_id,
+            "scenario_id": scenario_id,
+            "repetition": self.context.repetition,
+            "uav_count": self.context.uav_count,
+            "security_enabled": self.context.security_enabled,
+            "current_time_seconds": self.context.current_time_seconds,
+            "uav_ids": list(self.context.nodes),
+            "network_state": dict(self.context.network_state),
+        }
+
+    def execute_attack(self, scenario_id: str) -> Dict[str, Any]:
+        """Execute one configured synthetic attack scenario."""
+
+        self._ensure_context_ready()
+        scenario = self.get_scenario(scenario_id)
+
+        current_time = self.context.current_time_seconds
+        scenario_start = scenario.start_time_seconds
+        scenario_end = scenario_start + scenario.duration_seconds
+
+        if not scenario_start <= current_time <= scenario_end:
+            raise AttackAdapterValidationError(
+                f"Scenario {scenario_id} is outside its configured "
+                f"execution window ({scenario_start}-{scenario_end}s)."
+            )
+
+        self.attack_simulator.scenario_contexts[scenario_id] = (
+            self._prepare_scenario_context(scenario_id)
+        )
+
+        started = time.perf_counter()
+
+        try:
+            raw_result = self.attack_simulator.run_scenario(scenario_id)
+            elapsed_ms = (time.perf_counter() - started) * 1000.0
+
+            if not isinstance(raw_result, dict):
+                raise AttackAdapterError(
+                    "AttackSimulator returned an invalid result."
+                )
+
+            nested_result = raw_result.get("attack_result")
+            safe_nested_result = _to_json_safe(nested_result)
+
+            if not isinstance(safe_nested_result, dict):
+                raise AttackAdapterError(
+                    "AttackSimulator did not return a structured "
+                    "AttackResult object."
+                )
+
+            model_success = safe_nested_result.get("success")
+
+            if not isinstance(model_success, bool):
+                raise AttackAdapterError(
+                    "AttackResult.success is missing or is not boolean."
+                )
+
+            normalized = {
+                "simulation_id": self.context.simulation_id,
+                "scenario_id": scenario_id,
+                "attack_type": scenario.attack_type.value,
+                "severity": scenario.severity.value,
+                "repetition": self.context.repetition,
+                "uav_count": self.context.uav_count,
+                "simulation_time_seconds": current_time,
+                "execution_time_ms": elapsed_ms,
+
+                # These fields describe the model, not SAR-Sec defence.
+                "attack_execution_completed": True,
+                "attack_execution_status": raw_result.get("status"),
+                "attack_model_success": model_success,
+                "attack_result": safe_nested_result,
+                "execution_output": _to_json_safe(
+                    raw_result.get("execution_output")
+                ),
+
+                # Remain unknown until actual defensive logic reports them.
+                "protocol_detected": None,
+                "protocol_mitigated": None,
+                "protocol_outcome_recorded": False,
+            }
+
+            if self.collect_events:
+                self.context.record_event(
+                    event_type="ATTACK_EXECUTED",
+                    description=(
+                        f"Offline {scenario.attack_type.value} model "
+                        f"completed: {scenario_id}"
+                    ),
+                    source="AttackAdapter",
+                    metadata={
+                        "scenario_id": scenario_id,
+                        "attack_type": scenario.attack_type.value,
+                        "execution_status": raw_result.get("status"),
+                        "model_success": model_success,
+                    },
+                )
+
+            if self.collect_metrics:
+                self.context.record_metric(
+                    "attack_execution_time_ms",
+                    elapsed_ms,
+                )
+
+            self.results.append(normalized)
+            return normalized
+
+        except Exception as exc:
+            error_record = {
+                "scenario_id": scenario_id,
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+            }
+            self.execution_errors.append(error_record)
+
+            if self.collect_events:
+                self.context.record_event(
+                    event_type="ATTACK_EXECUTION_FAILED",
+                    description=f"Attack model execution failed: {scenario_id}",
+                    source="AttackAdapter",
+                    metadata=error_record,
+                )
+
+            raise AttackAdapterError(
+                f"Failed to execute scenario {scenario_id}: {exc}"
+            ) from exc
+
+    def record_protocol_outcome(
+        self,
+        scenario_id: str,
+        detected: bool,
+        mitigated: bool,
+        affected_uav_id: Optional[str] = None,
+        metadata: Optional[Mapping[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Record outcomes supplied by an actual defensive component."""
+
+        if not isinstance(detected, bool) or not isinstance(mitigated, bool):
+            raise AttackAdapterValidationError(
+                "detected and mitigated must be boolean values."
+            )
+
+        if mitigated and not detected:
+            raise AttackAdapterValidationError(
+                "Mitigation cannot be recorded without detection."
+            )
+
+        scenario = self.get_scenario(scenario_id)
+
+        if not any(
+            item["scenario_id"] == scenario_id for item in self.results
+        ):
+            raise AttackAdapterError(
+                "Execute the scenario before recording its protocol outcome."
+            )
+
+        if affected_uav_id is not None and affected_uav_id not in self.context.nodes:
+            raise AttackAdapterValidationError(
+                f"Unknown UAV identity: {affected_uav_id}"
+            )
+
+        if metadata is not None and not isinstance(metadata, Mapping):
+            raise AttackAdapterValidationError(
+                "metadata must be a mapping."
+            )
+
+        outcome = {
+            "scenario_id": scenario_id,
+            "attack_type": scenario.attack_type.value,
+            "detected": detected,
+            "mitigated": mitigated,
+            "affected_uav_id": affected_uav_id,
+            "simulation_time_seconds": self.context.current_time_seconds,
+            "metadata": _to_json_safe(dict(metadata or {})),
+        }
+
+        if detected:
+            self.context.record_detection(
+                detected=True,
+                mitigated=mitigated,
+                node_id=affected_uav_id,
+            )
+
+        for item in reversed(self.results):
+            if item["scenario_id"] == scenario_id:
+                item["protocol_detected"] = detected
+                item["protocol_mitigated"] = mitigated
+                item["protocol_outcome_recorded"] = True
+                item["protocol_outcome"] = outcome
+                break
+
+        if self.collect_events:
+            self.context.record_event(
+                event_type="PROTOCOL_ATTACK_OUTCOME",
+                description=f"Protocol outcome recorded for {scenario_id}",
+                source="AttackAdapter",
+                target=affected_uav_id,
+                metadata=outcome,
+            )
+
+        return outcome
+
+    def execute_all(
+        self,
+        continue_on_error: bool = False,
+    ) -> List[Dict[str, Any]]:
+        """Execute enabled scenarios whose configured start time has arrived."""
+
+        self._ensure_context_ready()
+        results = []
+
+        for scenario in self.scenario_registry.get_enabled():
+            if self.context.current_time_seconds < scenario.start_time_seconds:
+                continue
+
+            if self.context.current_time_seconds > (
+                scenario.start_time_seconds + scenario.duration_seconds
+            ):
+                continue
+
+            try:
+                results.append(self.execute_attack(scenario.scenario_id))
+            except AttackAdapterError:
+                if not continue_on_error:
+                    raise
+
+        return results
+
+    def get_results(self) -> List[Dict[str, Any]]:
+        return [_to_json_safe(item) for item in self.results]
+
+    def get_summary(self) -> Dict[str, Any]:
+        total = len(self.results)
+        outcome_records = [
+            item for item in self.results
+            if item.get("protocol_outcome_recorded") is True
+        ]
+
+        detected = sum(
+            item.get("protocol_detected") is True
+            for item in outcome_records
+        )
+        mitigated = sum(
+            item.get("protocol_mitigated") is True
+            for item in outcome_records
+        )
+
+        model_successes = sum(
+            item.get("attack_model_success") is True
+            for item in self.results
+        )
+
+        return {
+            "simulation_id": self.context.simulation_id,
+            "repetition": self.context.repetition,
+            "uav_count": self.context.uav_count,
+            "total_attack_scenarios_executed": total,
+            "attack_model_successes": model_successes,
+            "attack_model_unsuccessful_runs": total - model_successes,
+            "protocol_outcomes_recorded": len(outcome_records),
+            "protocol_detections": detected,
+            "protocol_mitigations": mitigated,
+
+            # Rates are unknown when no protocol outcomes exist.
+            "detection_rate": (
+                detected / len(outcome_records)
+                if outcome_records else None
+            ),
+            "mitigation_rate": (
+                mitigated / detected if detected else None
+            ),
+
+            "execution_errors": len(self.execution_errors),
+            "supported_attack_types": sorted(
+                item.value for item in self.SUPPORTED_ATTACK_TYPES
+            ),
+        }
