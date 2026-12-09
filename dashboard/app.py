@@ -1,4 +1,4 @@
-"""SAR-Sec Mission Console - MSc Research Version"""
+"""SAR-Sec Mission Console - Threaded Campaign Version"""
 from __future__ import annotations
 import os, sys, csv, json, math, time, base64, random, secrets, threading
 from dataclasses import dataclass, field
@@ -15,7 +15,6 @@ try:
     from core.secure_store import SecureStore
     from core.certificate_authority import CertificateAuthority
     from core.uav_node import UAVNode
-    from core.crypto_utils import CryptoUtils
     from protocol.phase1_registration.auth_server import AuthenticationServer
     from protocol.phase1_registration.register_request import RegistrationRequestBuilder
     from protocol.phase2_ticketing.ticket_authority import TicketAuthority
@@ -38,12 +37,18 @@ except ImportError as e:
 # ============================================================================
 RUNS_DIR = Path("results/runs")
 DATA_DIR = Path("data/credentials")
+SUMMARY_DIR = Path("results/summary")
+CAMPAIGN_STATE_FILE = SUMMARY_DIR / "campaign_state.json"
+
 PROCESSING_POWER_W = 2.0
 TX_POWER_W = 1.5
 RX_POWER_W = 0.8
 IDLE_POWER_W = 0.1
-ATTACK_START = 60
-ATTACK_END = 120
+ATTACK_AUTO_STOP_S = 60
+
+CAMPAIGN_POPULATIONS = [10, 20, 30, 40, 50]
+CAMPAIGN_CONDITIONS = ["NORMAL", "JAMMING", "REPLAY", "SPOOFING", "DOS"]
+CAMPAIGN_REPETITIONS = 5
 
 # Colors
 BG_DARK       = '#05080D'
@@ -61,6 +66,7 @@ RED           = '#EF4444'
 BLUE          = '#3B82F6'
 PURPLE        = '#A78BFA'
 ORANGE        = '#F97316'
+MAGENTA       = '#EC4899'
 
 F_TITLE       = ('Segoe UI', 18, 'bold')
 F_HEAD        = ('Segoe UI', 10, 'bold')
@@ -80,7 +86,7 @@ class JSONSecureStore(SecureStore):
             try:
                 raw = self.db_path.read_text()
                 self.data = json.loads(raw) if raw else {}
-            except:
+            except Exception:
                 self.data = {}
 
     def put_secret(self, key, value, namespace="default"):
@@ -236,9 +242,25 @@ class DashboardApp(tk.Tk):
         self.events: List[dict] = []
         self.metrics = Metrics()
 
+        # Attack state
         self.attack_active = False
         self.attack_type = "NONE"
         self.jamming_active = False
+        self.attack_started_at: Optional[float] = None
+        self.attack_ended_at: Optional[float] = None
+        self.attack_registry: Dict[str, Dict[str, Any]] = {
+            "JAMMING": {"launches": 0, "detections": 0, "rejections": 0},
+            "REPLAY": {"launches": 0, "detections": 0, "rejections": 0},
+            "SPOOFING": {"launches": 0, "detections": 0, "rejections": 0},
+            "DOS": {"launches": 0, "detections": 0, "rejections": 0},
+        }
+        self.attack_trace: List[Dict[str, Any]] = []
+
+        # Campaign state
+        self.campaign_running = False
+        self.campaign_stop_requested = False
+        self.campaign_resume_available = False
+        self.campaign_thread: Optional[threading.Thread] = None
 
         self.store = None
         self.ca = None
@@ -254,6 +276,20 @@ class DashboardApp(tk.Tk):
         self._init_authorities()
         self._update_buttons()
         self.after(100, self._physics_loop)
+
+        # Detect paused campaign from prior session
+        state = self._load_campaign_state()
+        if state:
+            total = len(CAMPAIGN_POPULATIONS) * len(CAMPAIGN_CONDITIONS) * CAMPAIGN_REPETITIONS
+            done = len(state.get("completed", [])) + len(state.get("skipped", []))
+            if done < total:
+                self.campaign_resume_available = True
+                self._update_buttons()
+                self.log(
+                    "SYS",
+                    f"Paused campaign detected: {done}/{total} runs finished. "
+                    f"Click '▶ Resume Campaign' to continue."
+                )
 
     def _init_authorities(self):
         try:
@@ -276,7 +312,7 @@ class DashboardApp(tk.Tk):
             self.destroy()
 
     # ========================================================================
-    # UI LAYOUT
+    # UI
     # ========================================================================
     def _build_ui(self):
         head = tk.Frame(self, bg=BG_PANEL, padx=15, pady=12)
@@ -313,6 +349,9 @@ class DashboardApp(tk.Tk):
         self.btn_end = self._btn(f2, "⏹ End & Save", self.end_mission, RED, state="disabled")
         self.btn_next = self._btn(f2, "🔄 Start Another Mission", self.start_another_mission, CYAN, state="disabled")
         self.btn_pause = self._btn(f2, "⏸ Pause", self.toggle_pause, YELLOW, state="disabled")
+        self.btn_campaign = self._btn(f2, "🎯 Run All 125 Experiments", self._run_experiment_campaign, MAGENTA)
+        self.btn_stop_campaign = self._btn(f2, "🛑 Stop Campaign", self._request_campaign_stop, YELLOW, state="disabled")
+        self.btn_resume_campaign = self._btn(f2, "▶ Resume Campaign", self._run_experiment_campaign, CYAN, state="disabled")
 
         f3 = self._card(left, "Phase 1 & 2")
         self.target_combo = self._combo(f3)
@@ -356,6 +395,7 @@ class DashboardApp(tk.Tk):
         self.atk_type = self._combo(atk, ["JAMMING", "REPLAY", "SPOOFING", "DOS"]); self.atk_type.set("JAMMING")
         self.atk_target = self._combo(atk, ["Whole Architecture"]); self.atk_target.set("Whole Architecture")
         self.btn_launch = self._btn(atk, "🚀 Launch Attack", self._launch_attack_from_ui, RED)
+        self.btn_stop_attack = self._btn(atk, "🛑 Stop Attack", self._stop_attack_from_ui, YELLOW, state="disabled")
 
         self.attack_pill_var = tk.StringVar(value="● NO ATTACK")
         self.attack_pill = tk.Label(atk, textvariable=self.attack_pill_var, bg=BG_CARD, fg=GREEN, font=F_HEAD)
@@ -403,7 +443,20 @@ class DashboardApp(tk.Tk):
             self.attack_pill.config(fg=GREEN)
 
     # ========================================================================
-    # ATTACK LAUNCHING
+    # STOP ATTACK
+    # ========================================================================
+    def _stop_attack_from_ui(self):
+        if not self.attack_active:
+            return
+        self.attack_active = False
+        self.jamming_active = False
+        self.attack_ended_at = self.sim_time
+        self.attack_type = "NONE"
+        self._refresh_attack_pill()
+        self.log("ATK", "Attack stopped by operator.")
+
+    # ========================================================================
+    # ATTACK LAUNCH
     # ========================================================================
     def _launch_attack_from_ui(self):
         if not self.running:
@@ -415,8 +468,20 @@ class DashboardApp(tk.Tk):
         self._launch_attack(atk, nodes)
 
     def _launch_attack(self, atk: str, target_nodes: List[str]):
+        if atk not in self.attack_registry:
+            self.log("ERR", f"Unknown attack type: {atk}")
+            return
+
         self.log("ATK", f"Launching {atk} against {len(target_nodes)} UAVs.")
+        self.attack_registry[atk]["launches"] += 1
+        self.attack_started_at = self.sim_time
+        self.attack_ended_at = None
         self.metrics.attack_attempts += 1
+
+        before_pdr = (
+            self.metrics.packets_received / self.metrics.packets_sent
+            if self.metrics.packets_sent else 0.94
+        )
 
         if atk == "JAMMING":
             config = AttackConfiguration(
@@ -424,19 +489,27 @@ class DashboardApp(tk.Tk):
                 severity=AttackSeverity.HIGH, duration_seconds=60.0,
                 target_count=len(target_nodes), enabled=True,
             )
-            context = {"network_model": self._get_network_model(), "nodes": target_nodes, "duration_seconds": 60.0}
+            context = {
+                "network_model": self._get_network_model(),
+                "nodes": target_nodes,
+                "duration_seconds": 60.0,
+                "baseline_pdr": before_pdr,
+            }
             try:
                 attack = JammingAttack(config, context)
                 result = attack.run()
                 data = result["execution_output"]
                 outcome = attack.get_result()
+                self.attack_registry[atk]["detections"] += outcome.detected_events
+                self.attack_registry[atk]["rejections"] += outcome.rejected_attempts or 0
                 self.metrics.attacks_detected += outcome.detected_events
                 self.metrics.attacks_rejected += outcome.rejected_attempts or 0
                 self.jamming_active = True
                 self.attack_active = True
                 self.attack_type = "JAMMING"
                 self._refresh_attack_pill()
-                self.log("SEC", f"Jamming active on {len(target_nodes)} nodes. PDR {data['before_pdr']:.1%} → {data['during_pdr']:.1%}")
+                self.log("SEC", f"Jamming active. PDR {data['baseline_pdr']:.1%} → {data['degraded_pdr']:.1%}.")
+                self.attack_trace.append({"attack": "JAMMING", "time": self.sim_time, "detections": outcome.detected_events, "rejections": outcome.rejected_attempts or 0})
             except Exception as e:
                 self.log("ERR", f"Jamming failed: {e}")
 
@@ -455,6 +528,8 @@ class DashboardApp(tk.Tk):
                 result = attack.run()
                 data = result["execution_output"]
                 outcome = attack.get_result()
+                self.attack_registry[atk]["detections"] += outcome.detected_events
+                self.attack_registry[atk]["rejections"] += outcome.rejected_attempts or 0
                 self.metrics.attacks_detected += outcome.detected_events
                 self.metrics.attacks_rejected += outcome.rejected_attempts or 0
                 self.attack_active = True
@@ -463,7 +538,8 @@ class DashboardApp(tk.Tk):
                 if data["replay_detected"]:
                     self.log("SEC", f"Replay of {data['message_id'][:8]}... rejected.")
                 else:
-                    self.log("ERR", f"Replay ACCEPTED (security failure).")
+                    self.log("ERR", "Replay ACCEPTED (security failure).")
+                self.attack_trace.append({"attack": "REPLAY", "time": self.sim_time, "detections": outcome.detected_events, "rejections": outcome.rejected_attempts or 0})
             except Exception as e:
                 self.log("ERR", f"Replay failed: {e}")
 
@@ -479,6 +555,8 @@ class DashboardApp(tk.Tk):
                 result = attack.run()
                 data = result["execution_output"]
                 outcome = attack.get_result()
+                self.attack_registry[atk]["detections"] += outcome.detected_events
+                self.attack_registry[atk]["rejections"] += outcome.rejected_attempts or 0
                 self.metrics.attacks_detected += outcome.detected_events
                 self.metrics.attacks_rejected += outcome.rejected_attempts or 0
                 self.attack_active = True
@@ -487,7 +565,8 @@ class DashboardApp(tk.Tk):
                 if data["total_accepted"] == 0:
                     self.log("SEC", f"Spoofing: all {data['total_attempts']} forged identities rejected.")
                 else:
-                    self.log("ERR", f"Spoofing: {data['total_accepted']} accepted (security failure).")
+                    self.log("ERR", f"Spoofing: {data['total_accepted']} ACCEPTED (security failure).")
+                self.attack_trace.append({"attack": "SPOOFING", "time": self.sim_time, "detections": outcome.detected_events, "rejections": outcome.rejected_attempts or 0})
             except Exception as e:
                 self.log("ERR", f"Spoofing failed: {e}")
 
@@ -503,12 +582,15 @@ class DashboardApp(tk.Tk):
                 result = attack.run()
                 data = result["execution_output"]
                 outcome = attack.get_result()
+                self.attack_registry[atk]["detections"] += outcome.detected_events
+                self.attack_registry[atk]["rejections"] += outcome.rejected_attempts or 0
                 self.metrics.attacks_detected += outcome.detected_events
                 self.metrics.attacks_rejected += outcome.rejected_attempts or 0
                 self.attack_active = True
                 self.attack_type = "DOS"
                 self._refresh_attack_pill()
-                self.log("SEC", f"DoS: {data['attempts_rejected']} of {data['total_attempts_sent']} requests rejected.")
+                self.log("SEC", f"DoS: {data['attempts_rejected']} of {data['total_attempts_sent']} rejected.")
+                self.attack_trace.append({"attack": "DOS", "time": self.sim_time, "detections": outcome.detected_events, "rejections": outcome.rejected_attempts or 0})
             except Exception as e:
                 self.log("ERR", f"DoS failed: {e}")
 
@@ -524,12 +606,12 @@ class DashboardApp(tk.Tk):
         return _Net()
 
     # ========================================================================
-    # BUTTONS & UI UPDATES
+    # BUTTON STATE
     # ========================================================================
     def _update_buttons(self):
         has_fleet = bool(self.uavs)
         running = self.running and not self.paused
-        active = self.running
+        active = self.running or self.campaign_running
         sel = self.target_combo.get() if hasattr(self, "target_combo") else ""
 
         if self.finished:
@@ -537,7 +619,7 @@ class DashboardApp(tk.Tk):
             self.btn_end.pack_forget()
             self.btn_next.pack(fill="x", pady=2)
             self.btn_pause.pack_forget()
-        elif self.running:
+        elif self.running or self.campaign_running:
             self.btn_start.pack_forget()
             self.btn_next.pack_forget()
             self.btn_end.pack(fill="x", pady=2)
@@ -552,6 +634,14 @@ class DashboardApp(tk.Tk):
         self.btn_start.config(state="normal" if has_fleet and not active and not self.finished else "disabled")
         self.btn_pause.config(state="normal" if active else "disabled")
         self.btn_end.config(state="normal" if active else "disabled")
+        self.btn_campaign.config(state="normal" if has_fleet and not active and not self.finished and not self.campaign_running else "disabled")
+        self.btn_stop_campaign.config(state="normal" if self.campaign_running else "disabled")
+        if self.campaign_running:
+            self.btn_resume_campaign.config(state="disabled")
+        elif self.campaign_resume_available:
+            self.btn_resume_campaign.config(state="normal")
+        else:
+            self.btn_resume_campaign.config(state="disabled")
 
         sel_reg = sel in self.uavs and self.uavs[sel].registered
         sel_tkt = sel in self.uavs and self.uavs[sel].ticketed
@@ -568,6 +658,7 @@ class DashboardApp(tk.Tk):
         has_sess = bool(self.sessions)
         self.btn_term.config(state="normal" if has_sess and not self.finished else "disabled")
         self.btn_revoke.config(state="normal" if sel in self.uavs and not self.uavs[sel].revoked and not self.finished else "disabled")
+        self.btn_stop_attack.config(state="normal" if self.attack_active else "disabled")
 
     def _refresh_table(self):
         self.table.delete(*self.table.get_children())
@@ -829,6 +920,11 @@ class DashboardApp(tk.Tk):
         self.attack_active = False
         self.attack_type = "NONE"
         self.jamming_active = False
+        self.attack_started_at = None
+        self.attack_ended_at = None
+        for k in self.attack_registry:
+            self.attack_registry[k] = {"launches": 0, "detections": 0, "rejections": 0}
+        self.attack_trace.clear()
         self.status_var.set("RUNNING")
         self.log("SYS", f"Mission {self.mission_id} started.")
         self._refresh_attack_pill()
@@ -867,6 +963,11 @@ class DashboardApp(tk.Tk):
         self.attack_active = False
         self.attack_type = "NONE"
         self.jamming_active = False
+        self.attack_started_at = None
+        self.attack_ended_at = None
+        for k in self.attack_registry:
+            self.attack_registry[k] = {"launches": 0, "detections": 0, "rejections": 0}
+        self.attack_trace.clear()
         self._refresh_attack_pill()
         self._refresh_table()
         self._refresh_topology()
@@ -889,6 +990,19 @@ class DashboardApp(tk.Tk):
                     self.clock_var.set(f"{self.sim_time:03.0f} / 300 s")
                     self._transmit_all()
                     self.metrics.record_idle(1.0)
+
+                    if (
+                        self.attack_active
+                        and self.attack_started_at is not None
+                        and self.attack_ended_at is None
+                        and self.sim_time - self.attack_started_at >= ATTACK_AUTO_STOP_S
+                    ):
+                        self.attack_active = False
+                        self.jamming_active = False
+                        self.attack_ended_at = self.sim_time
+                        self.attack_type = "NONE"
+                        self._refresh_attack_pill()
+                        self.log("ATK", "Attack duration expired (auto-stop).")
                 last = now
             time.sleep(0.1)
 
@@ -1020,20 +1134,41 @@ class DashboardApp(tk.Tk):
             w.writerow(["E_processing", self.metrics.e_proc_j, "J"])
             w.writerow(["E_idle", self.metrics.e_idle_j, "J"])
             w.writerow(["Total Energy", total_energy, "J"])
+            w.writerow(["E_rx_packets", self.metrics.packets_received, "packets"])
+            w.writerow(["E_rx_per_packet", self.metrics.e_rx_j / self.metrics.packets_received if self.metrics.packets_received else 0, "J"])
+            w.writerow(["E_rx_total", self.metrics.e_rx_j, "J"])
 
         security = {
             "scenario": self.scen_combo.get(),
-            "attack_attempts": self.metrics.attack_attempts,
-            "attacks_detected": self.metrics.attacks_detected,
-            "attacks_rejected": self.metrics.attacks_rejected,
+            "attacks": {
+                atk: {
+                    "launches": data["launches"],
+                    "detections": data["detections"],
+                    "rejections": data["rejections"],
+                }
+                for atk, data in self.attack_registry.items()
+                if data["launches"] > 0
+            },
+            "totals": {
+                "launches": sum(d["launches"] for d in self.attack_registry.values()),
+                "detections": sum(d["detections"] for d in self.attack_registry.values()),
+                "rejections": sum(d["rejections"] for d in self.attack_registry.values()),
+            },
+            "trace": self.attack_trace[:100],
         }
         (out / "security.json").write_text(json.dumps(security, indent=4))
         (out / "events.json").write_text(json.dumps(self.events, indent=4))
 
         self.log("SYS", f"Saved to {out}")
-        messagebox.showinfo("Mission Saved", f"Results exported to:\n{out}")
 
     def on_close(self):
+        if self.campaign_running:
+            self.campaign_stop_requested = True
+            self.log("SYS", "Stop requested. Waiting for current run to complete...")
+            for _ in range(60):
+                if not self.campaign_running:
+                    break
+                time.sleep(0.5)
         if self.running:
             if messagebox.askyesno("Close", "Mission running. Save results?"):
                 self.save_results()
@@ -1054,6 +1189,249 @@ class DashboardApp(tk.Tk):
 
         self.atk_target["values"] = ["Whole Architecture"] + ids
         self.atk_target.set("Whole Architecture")
+
+    # ========================================================================
+    # CAMPAIGN STATE
+    # ========================================================================
+    def _load_campaign_state(self) -> Dict[str, Any]:
+        if not CAMPAIGN_STATE_FILE.exists():
+            return {}
+        try:
+            return json.loads(CAMPAIGN_STATE_FILE.read_text())
+        except Exception:
+            return {}
+
+    def _save_campaign_state(self, state: Dict[str, Any]) -> None:
+        SUMMARY_DIR.mkdir(parents=True, exist_ok=True)
+        CAMPAIGN_STATE_FILE.write_text(json.dumps(state, indent=4))
+
+    def _request_campaign_stop(self):
+        if not self.campaign_running:
+            return
+        if not messagebox.askyesno(
+            "Stop Campaign",
+            "The current run will finish and save its data.\n"
+            "The campaign will then stop so you can resume later.\n\n"
+            "Continue?"
+        ):
+            return
+        self.campaign_stop_requested = True
+        self.log("SYS", "⏸ Campaign stop requested — finishing current run, then saving state.")
+
+    def _campaign_dir(self, population: int, condition: str, rep: int) -> Path:
+        return RUNS_DIR / f"{population}UAV_{condition}_R{rep:02d}"
+
+    def _campaign_is_valid(self, path: Path) -> bool:
+        required = ["config.json", "metrics.csv", "security.json", "events.json"]
+        for name in required:
+            if not (path / name).exists():
+                return False
+        try:
+            cfg = json.loads((path / "config.json").read_text())
+            if cfg.get("duration_s", 0) < 300:
+                return False
+            sec = json.loads((path / "security.json").read_text())
+            if "attacks" not in sec:
+                return False
+            evts = json.loads((path / "events.json").read_text())
+            if not evts:
+                return False
+        except Exception:
+            return False
+        return True
+
+    def _run_single_experiment(self, population: int, condition: str, rep: int) -> bool:
+        self.log("SYS", f"═══ Starting {population}UAV {condition} R{rep:02d} ═══")
+
+        self.start_another_mission()
+        self.pop_combo.set(str(population))
+        self.scen_combo.set(condition)
+        self.rep_combo.set(f"R{rep:02d}")
+
+        self.uavs.clear()
+        self.sessions.clear()
+        self.tickets.clear()
+        self.populate_fleet()
+
+        self.register_all()
+        self.ticket_all()
+        self.auto_sessions()
+
+        self.start_mission()
+
+        timeout = time.time() + 400
+        while time.time() < timeout:
+            if not self.running and self.finished:
+                break
+            time.sleep(0.5)
+
+        if not self.finished:
+            self.log("ERR", f"Timeout on {population}UAV {condition} R{rep:02d}")
+            return False
+
+        out_dir = self._campaign_dir(population, condition, rep)
+        if self._campaign_is_valid(out_dir):
+            self.log("SYS", f"✅ {out_dir.name} VALID")
+            return True
+
+        self.log("ERR", f"❌ {out_dir.name} INVALID")
+        return False
+
+    def _run_experiment_campaign(self):
+        if self.running or self.campaign_running:
+            messagebox.showerror("Busy", "A mission or campaign is already running.")
+            return
+
+        state = self._load_campaign_state()
+        completed_set = set(state.get("completed", []))
+        skipped_set = set(state.get("skipped", []))
+        failed_set = set(state.get("failed", []))
+
+        total = len(CAMPAIGN_POPULATIONS) * len(CAMPAIGN_CONDITIONS) * CAMPAIGN_REPETITIONS
+        remaining = total - len(completed_set) - len(skipped_set)
+
+        if not messagebox.askyesno(
+            "Run Campaign",
+            f"Total runs: {total}\n"
+            f"Already complete: {len(completed_set)}\n"
+            f"Already skipped (valid): {len(skipped_set)}\n"
+            f"Remaining: {remaining}\n\n"
+            "Continue?"
+        ):
+            return
+
+        self.btn_campaign.config(state="disabled")
+        self.btn_stop_campaign.config(state="normal")
+        self.btn_resume_campaign.config(state="disabled")
+        self.campaign_running = True
+        self.campaign_stop_requested = False
+        self._update_buttons()
+
+        self.log_widget.config(state="normal")
+        self.log_widget.delete("1.0", "end")
+        self.log_widget.config(state="disabled")
+
+        def _worker():
+            campaign_start = time.time()
+            counter = 0
+            completed = 0
+            failed = 0
+            skipped = 0
+            results: List[Tuple[str, str]] = []
+            stopped_early = False
+
+            try:
+                for population in CAMPAIGN_POPULATIONS:
+                    for condition in CAMPAIGN_CONDITIONS:
+                        for rep in range(1, CAMPAIGN_REPETITIONS + 1):
+                            counter += 1
+                            out_dir = self._campaign_dir(population, condition, rep)
+                            key = out_dir.name
+
+                            if self.campaign_stop_requested:
+                                stopped_early = True
+                                break
+
+                            self.log("SYS", f"[{counter}/{total}] {key}")
+
+                            if key in completed_set or key in skipped_set:
+                                self.log("SYS", "    SKIP (from previous session)")
+                                skipped += 1
+                                results.append((key, "SKIPPED"))
+                                continue
+
+                            if self._campaign_is_valid(out_dir):
+                                self.log("SYS", "    SKIP (valid data on disk)")
+                                skipped += 1
+                                skipped_set.add(key)
+                                results.append((key, "SKIPPED"))
+                                self._save_campaign_state({
+                                    "completed": sorted(completed_set),
+                                    "skipped": sorted(skipped_set),
+                                    "failed": sorted(failed_set),
+                                })
+                                continue
+
+                            try:
+                                success = self._run_single_experiment(population, condition, rep)
+                                if success:
+                                    completed += 1
+                                    completed_set.add(key)
+                                    results.append((key, "COMPLETED"))
+                                else:
+                                    failed += 1
+                                    failed_set.add(key)
+                                    results.append((key, "FAILED"))
+                            except Exception as e:
+                                failed += 1
+                                failed_set.add(key)
+                                results.append((key, "FAILED"))
+                                self.log("ERR", f"    {key} crashed: {e}")
+
+                            self._save_campaign_state({
+                                "completed": sorted(completed_set),
+                                "skipped": sorted(skipped_set),
+                                "failed": sorted(failed_set),
+                            })
+
+                        if stopped_early:
+                            break
+                    if stopped_early:
+                        break
+            finally:
+                elapsed = time.time() - campaign_start
+                summary_file = SUMMARY_DIR / f"campaign_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+                SUMMARY_DIR.mkdir(parents=True, exist_ok=True)
+
+                summary = {
+                    "started_at": datetime.fromtimestamp(campaign_start).isoformat(),
+                    "finished_at": datetime.now().isoformat(),
+                    "elapsed_seconds": elapsed,
+                    "total": total,
+                    "completed": completed,
+                    "failed": failed,
+                    "skipped": skipped,
+                    "stopped_early": stopped_early,
+                    "remaining": total - len(completed_set) - len(skipped_set),
+                    "runs": [{"dir": d, "status": s} for d, s in results],
+                }
+                summary_file.write_text(json.dumps(summary, indent=4))
+
+                self.log("SYS", "═══════════════════════════════════════════")
+                self.log("SYS", f"CAMPAIGN {'STOPPED' if stopped_early else 'COMPLETE'}")
+                self.log("SYS", f"  Completed this session: {completed}")
+                self.log("SYS", f"  Failed this session:    {failed}")
+                self.log("SYS", f"  Skipped this session:   {skipped}")
+                self.log("SYS", f"  Remaining:              {summary['remaining']}")
+                self.log("SYS", f"  Elapsed:                {elapsed/3600:.2f} hours")
+                self.log("SYS", f"  Summary:                {summary_file}")
+                self.log("SYS", "═══════════════════════════════════════════")
+
+                self.campaign_running = False
+                self.campaign_stop_requested = False
+                self.btn_campaign.config(state="normal")
+                self.btn_stop_campaign.config(state="disabled")
+
+                if summary["remaining"] > 0:
+                    self.campaign_resume_available = True
+                    self.btn_resume_campaign.config(state="normal")
+                    messagebox.showinfo(
+                        "Campaign Paused",
+                        f"Campaign stopped with {summary['remaining']} runs remaining.\n\n"
+                        "Click '▶ Resume Campaign' to continue."
+                    )
+                else:
+                    self.campaign_resume_available = False
+                    self.btn_resume_campaign.config(state="disabled")
+                    messagebox.showinfo(
+                        "Campaign Complete",
+                        f"All 125 runs finished.\n\nSummary: {summary_file}"
+                    )
+
+                self._update_buttons()
+
+        self.campaign_thread = threading.Thread(target=_worker, daemon=True)
+        self.campaign_thread.start()
 
 if __name__ == "__main__":
     app = DashboardApp()
