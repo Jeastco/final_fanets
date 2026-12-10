@@ -1,0 +1,6 @@
+{
+    "scenario": "BASELINE",
+    "attack_attempts": 7,
+    "attacks_detected": 1513,
+    "attacks_rejected": 1513
+}

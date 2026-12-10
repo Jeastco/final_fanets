@@ -1,0 +1,672 @@
+[
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Infrastructure ready."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Real NetworkModel initialized."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Populated 40 UAVs."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-001 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-002 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-003 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-004 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-005 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-006 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-007 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-008 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-009 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-010 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-011 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-012 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-013 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-014 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-015 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-016 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-017 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-018 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-019 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-020 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-021 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-022 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-023 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-024 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-025 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-026 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-027 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-028 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-029 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-030 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-031 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-032 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-033 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-034 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-035 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-036 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-037 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-038 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-039 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-040 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-001."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-002."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-003."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-004."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-005."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-006."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-007."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-008."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-009."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-010."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-011."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-012."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-013."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-014."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-015."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-016."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-017."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-018."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-019."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-020."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-021."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-022."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-023."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-024."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-025."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-026."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-027."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-028."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-029."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-030."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-031."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-032."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-033."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-034."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-035."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-036."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-037."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-038."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-039."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-040."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_A715FD74E0CF4908832CE1E5D52FDEFA active (UAV-001 \u2194 UAV-002)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_84BB8304CD5149B095E074A295EFA5DB active (UAV-003 \u2194 UAV-004)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_C06D1BDE339541AB9DFB53EE23C296C6 active (UAV-005 \u2194 UAV-006)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_5AA10DEA2A4C40B2BC3A83A8AABC7009 active (UAV-007 \u2194 UAV-008)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_3DF00750817B46DC8480251C7B7F4BD0 active (UAV-009 \u2194 UAV-010)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_AE6D7CDD17744AE6890767851FF84D49 active (UAV-011 \u2194 UAV-012)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_1AC45B4D18FE4E67905532207E1F8E76 active (UAV-013 \u2194 UAV-014)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_4EB7C8E2A93E422CA07C58E9C7EEC32D active (UAV-015 \u2194 UAV-016)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_C9BE4BB51FB444CEBFAD64487A822BC1 active (UAV-017 \u2194 UAV-018)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_102DB45E9685498180F11798B13E9B3C active (UAV-019 \u2194 UAV-020)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_E2672DBF60BC49FFB7F010700E984479 active (UAV-021 \u2194 UAV-022)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_68C3ECA4DA8D4AEA83BFDADB10FD0961 active (UAV-023 \u2194 UAV-024)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_BEA257266CD345848E193EC2E75D3893 active (UAV-025 \u2194 UAV-026)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_9B1813D6B6F1446AA1D6B961537DEC68 active (UAV-027 \u2194 UAV-028)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_FC5ABF0D6CA149489F910B4B744F485E active (UAV-029 \u2194 UAV-030)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_43EBD8B5F0F24C0CB85CFACB5D249936 active (UAV-031 \u2194 UAV-032)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_8C3F938782924A61A1F94C399AE42540 active (UAV-033 \u2194 UAV-034)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_A2863E1B884C4F428ED2A0F77CC034E1 active (UAV-035 \u2194 UAV-036)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_2ABD3F7642834FBBAC0A22EB02C152DB active (UAV-037 \u2194 UAV-038)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_E303A3F073214C9DA70C4C8E459BF925 active (UAV-039 \u2194 UAV-040)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Mission MISSION_20261210_082429 started."
+    },
+    {
+        "time": 160.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 40 UAV(s)."
+    },
+    {
+        "time": 160.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 162.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 162.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 40 UAV(s)."
+    },
+    {
+        "time": 162.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 162.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 40 UAV(s)."
+    },
+    {
+        "time": 162.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 164.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 164.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 164.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 166.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 166.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 195.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 40 UAV(s)."
+    },
+    {
+        "time": 195.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 197.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 199.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 201.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 201.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 221.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 40 UAV(s)."
+    },
+    {
+        "time": 221.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 223.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 227.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 265.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 40 UAV(s)."
+    },
+    {
+        "time": 265.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 267.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 269.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 271.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 271.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    }
+]

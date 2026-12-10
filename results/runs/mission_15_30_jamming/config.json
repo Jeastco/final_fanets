@@ -1,0 +1,13 @@
+{
+    "mission_id": "MISSION_20261210_025735",
+    "initial_condition": "NORMAL",
+    "experimental_condition": "BASELINE",
+    "scenario_dropdown": "BASELINE",
+    "repetition": "R01",
+    "uav_count": 30,
+    "duration_s": 300.0,
+    "seed": 2001,
+    "attack_start_s": null,
+    "attack_end_s": null,
+    "completion_status": "COMPLETE"
+}

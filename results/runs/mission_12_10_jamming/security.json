@@ -1,0 +1,97 @@
+{
+    "initial_condition": "NORMAL",
+    "experimental_condition": "JAMMING",
+    "attack_start_s": 39.0,
+    "attack_end_s": 45.0,
+    "detection_status": "DETECTED",
+    "countermeasure_status": "COMPLETED",
+    "crypto_mechanism": "FHSS / Channel Switch",
+    "security_outcome": "CONTAINED",
+    "affected_uavs": [
+        "UAV-008"
+    ],
+    "attacks": {
+        "JAMMING": {
+            "launches": 2,
+            "malicious_attempts": 11,
+            "detected": 2,
+            "rejected": 0,
+            "mitigation_attempts": 2,
+            "mitigation_successes": 2,
+            "mitigation_failures": 0
+        },
+        "REPLAY": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "SPOOFING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "DOS": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        }
+    },
+    "trace": [
+        {
+            "time_s": 31.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "JAMMING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 33.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "FHSS / Channel Switch"
+            }
+        },
+        {
+            "time_s": 35.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 41.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "JAMMING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 43.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "FHSS / Channel Switch"
+            }
+        },
+        {
+            "time_s": 45.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+Metric,Value,Unit
+Avg Keygen,16.719593466283794,ms
+Avg ECDSA Sign,0.5869000672343342,ms
+Avg ECDSA Verify,0.7267344666615827,ms
+Avg ECDH,0.9418324700484791,ms
+Avg HKDF,0.0,ms
+Avg Encrypt,0.09616894200492727,ms
+Avg Decrypt,0.03320395743313823,ms
+Cert Bytes,24300,bytes
+Key Bytes,10680,bytes
+Ticket Bytes,16150,bytes
+Packets Sent,4500,count
+Packets Received,4274,count
+Packets Dropped,226,count
+PDR,0.9497777777777778,ratio
+Avg Latency,24.999559045640304,ms
+Payload Bytes,94500,bytes
+Security Overhead,643500,bytes
+Total Bytes Sent,738000,bytes
+E_tx,6.7500000000002,J
+E_rx,3.419199999999754,J
+E_processing,1.287281706216163,J
+E_idle,30.000000000000156,J
+Total Energy,41.45648170621627,J
+PDR_pre,0.9491891891891892,ratio
+Packets_pre_sent,2775,count
+Packets_pre_recv,2634,count
+Packets_pre_drop,141,count
+PDR_during,0.9333333333333333,ratio
+Packets_during_sent,90,count
+Packets_during_recv,84,count
+Packets_during_drop,6,count
+PDR_post,0.9516819571865444,ratio
+Packets_post_sent,1635,count
+Packets_post_recv,1556,count
+Packets_post_drop,79,count

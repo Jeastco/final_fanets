@@ -1,0 +1,2272 @@
+[
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Infrastructure ready."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Real NetworkModel initialized."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Populated 30 UAVs."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-001 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-002 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-003 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-004 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-005 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-006 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-007 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-008 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-009 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-010 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-011 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-012 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-013 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-014 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-015 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-016 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-017 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-018 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-019 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-020 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-021 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-022 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-023 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-024 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-025 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-026 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-027 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-028 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-029 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-030 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-001."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-002."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-003."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-004."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-005."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-006."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-007."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-008."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-009."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-010."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-011."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-012."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-013."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-014."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-015."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-016."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-017."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-018."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-019."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-020."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-021."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-022."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-023."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-024."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-025."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-026."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-027."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-028."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-029."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-030."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_437AD4D037334ABA9D7B900042B105CC active (UAV-001 \u2194 UAV-002)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_62F57F240AE54875A968D9A23D840B95 active (UAV-003 \u2194 UAV-004)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_D48B2F4E77304336B5D7D69EE2CA8C55 active (UAV-005 \u2194 UAV-006)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_FB7693186C684B8FAD0876A870389714 active (UAV-007 \u2194 UAV-008)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_F53DB30EFA044B7CB832FED1F6FECDC4 active (UAV-009 \u2194 UAV-010)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_D14FD605463F4C8CAAA03E7086030AA2 active (UAV-011 \u2194 UAV-012)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_9A2670665E88449EA337151F44FAAF91 active (UAV-013 \u2194 UAV-014)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_09832DA13BC342B6A60526F9399912E0 active (UAV-015 \u2194 UAV-016)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_F4BE3F42578642CA9AF2ED9D47C931B3 active (UAV-017 \u2194 UAV-018)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_180DD6912CE94DE0B4A1BC6CA9545C33 active (UAV-019 \u2194 UAV-020)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_0362BE1071D149F1AC5370906F2EC495 active (UAV-021 \u2194 UAV-022)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_D95763C9B865422797C7E54D6544F4DD active (UAV-023 \u2194 UAV-024)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_6CD4DD3FA5EC44EC84E3AAA47C9C48AD active (UAV-025 \u2194 UAV-026)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_4CEB87B3420B487AB52882D2BC57485E active (UAV-027 \u2194 UAV-028)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_374244E188C74446A9E9324C4B3CDBFE active (UAV-029 \u2194 UAV-030)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Mission MISSION_20261210_075428 started."
+    },
+    {
+        "time": 8.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 8.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 10.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 12.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 14.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 14.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 81.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 81.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 83.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 85.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 87.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 87.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 148.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 148.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 150.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 152.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 154.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 154.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 199.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 199.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 201.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 201.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 201.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 201.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 201.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 201.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 201.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 201.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 201.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 201.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 202.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 202.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 202.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 202.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 202.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 202.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 202.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 202.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 202.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 202.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 202.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 202.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 202.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 203.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 203.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 203.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 203.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 203.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 203.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 203.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 203.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 204.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 204.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 204.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 204.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 204.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 204.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 205.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 205.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 205.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 205.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 205.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 205.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 211.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 211.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 212.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 212.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 212.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 212.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 213.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 213.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 213.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 213.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 213.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 213.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 213.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 213.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 213.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 213.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 213.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 214.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 214.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 214.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 214.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 214.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 214.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 214.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 214.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 214.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 214.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 214.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 214.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 214.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 215.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 215.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 215.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 216.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 216.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 216.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 217.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 217.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 217.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 217.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 217.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 217.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 217.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 218.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 218.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 218.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 218.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 218.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 218.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 218.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 218.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 220.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 220.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 220.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 220.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 220.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 220.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 220.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 220.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 221.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 221.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 30 UAV(s)."
+    },
+    {
+        "time": 221.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 221.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 221.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 221.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 221.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 221.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 221.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 223.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 223.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 223.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 223.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 223.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 223.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 224.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 224.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 224.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 224.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 224.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 224.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 224.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 224.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 224.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 224.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 224.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 224.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 225.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 225.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 225.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 225.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 225.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 225.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 226.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 226.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 226.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 226.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 226.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 226.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 227.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 227.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 227.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 227.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 227.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 228.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 228.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 228.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 228.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 228.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 228.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 229.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 229.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 230.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 230.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 231.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 231.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 231.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 231.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 231.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "DoS detected: Request rate exceeded threshold."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: Rate Limiting & PoW."
+    },
+    {
+        "time": 231.0,
+        "tag": "ATK",
+        "message": "Launching DOS against 1 UAV(s)."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "DoS attack initiated."
+    },
+    {
+        "time": 231.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 231.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    }
+]

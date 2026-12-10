@@ -1,0 +1,14 @@
+Metric,Value,Unit
+Avg Keygen,3.9010266002151184,ms
+Avg ECDH,1.6049590006635601,ms
+Avg Encrypt,0.18972930501333235,ms
+Avg Decrypt,0.07594156193101842,ms
+Cert Bytes,8100,bytes
+Key Bytes,3560,bytes
+Ticket Bytes,5386,bytes
+Packets Sent,1754,count
+Packets Received,1671,count
+Packets Dropped,83,count
+PDR,0.9526795895096921,ratio
+Bytes Sent,84192,bytes
+Energy Est.,0.9851476479743724,J

@@ -1,0 +1,567 @@
+[
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Infrastructure ready."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Real NetworkModel initialized."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Populated 10 UAVs."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-001 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-002 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-003 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-004 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-005 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-006 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-007 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-008 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-009 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-010 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-001."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-002."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-003."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-004."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-005."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-006."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-007."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-008."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-009."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-010."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_D4FA889674F24B7A8058A572E13923DA active (UAV-001 \u2194 UAV-002)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_34BBA4DF6BBE400B814BC84E1A19A99F active (UAV-003 \u2194 UAV-004)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_59095F5619364E7589E750CAC77F26B9 active (UAV-005 \u2194 UAV-006)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_11A242D73F21419BA7639078A9A5253B active (UAV-007 \u2194 UAV-008)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_F6FEB281217F462FB028E937926FF52A active (UAV-009 \u2194 UAV-010)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Mission MISSION_20261210_091517 started."
+    },
+    {
+        "time": 8.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 10 UAV(s)."
+    },
+    {
+        "time": 8.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 9.0,
+        "tag": "SEC",
+        "message": "Jamming stopped: communication range restored."
+    },
+    {
+        "time": 9.0,
+        "tag": "ATK",
+        "message": "Attack stopped manually by operator."
+    },
+    {
+        "time": 13.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 13.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 15.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 17.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 19.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 19.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 29.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 29.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 31.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 33.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 35.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 35.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 36.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 36.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 38.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 40.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 42.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 42.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 42.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 42.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 50.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 50.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 52.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 54.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 56.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 56.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 58.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 58.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 60.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 62.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 64.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 64.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 81.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 81.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 83.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 85.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 87.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 87.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 92.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 92.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 94.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 96.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 97.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 97.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 99.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 99.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 101.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 103.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 105.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 105.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 125.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 125.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 127.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 129.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 131.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 131.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 198.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 198.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 200.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 202.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 204.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 204.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 206.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 206.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 208.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 210.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 212.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 212.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 213.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 213.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 215.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 217.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 219.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 219.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 250.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 10 UAV(s)."
+    },
+    {
+        "time": 250.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 252.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 254.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 256.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 256.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    }
+]

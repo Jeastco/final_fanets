@@ -1,0 +1,10 @@
+{
+    "scenario": "BASELINE",
+    "attacks": {},
+    "totals": {
+        "launches": 0,
+        "detections": 0,
+        "rejections": 0
+    },
+    "trace": []
+}

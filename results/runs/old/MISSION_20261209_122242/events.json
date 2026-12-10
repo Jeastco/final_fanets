@@ -1,0 +1,227 @@
+[
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Infrastructure ready."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Populated 10 UAVs."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-001 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-002 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-003 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-004 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-005 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-006 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-007 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-008 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-009 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-010 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-001."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-002."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-003."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-004."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-005."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-006."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-007."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-008."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-009."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-010."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Mission MISSION_20261209_122242 started."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_E9D3CBF7B1CA4B5985566BD2166C2930 active (UAV-001 \u2194 UAV-002)."
+    },
+    {
+        "time": 6.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    },
+    {
+        "time": 6.0,
+        "tag": "SES",
+        "message": "SES_F898BCD9A9694C5AAE94E9417CBA974A active (UAV-003 \u2194 UAV-004)."
+    },
+    {
+        "time": 6.0,
+        "tag": "SES",
+        "message": "SES_4ECED1AEB5A74F4AA0034FD999C98FE4 active (UAV-005 \u2194 UAV-006)."
+    },
+    {
+        "time": 6.0,
+        "tag": "SES",
+        "message": "SES_DFFCAEE8B8C541F5B62796C3A4642F95 active (UAV-007 \u2194 UAV-008)."
+    },
+    {
+        "time": 6.0,
+        "tag": "SES",
+        "message": "SES_9446D7AF9C2543488AFF7817D9CF675B active (UAV-009 \u2194 UAV-010)."
+    },
+    {
+        "time": 7.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    },
+    {
+        "time": 12.0,
+        "tag": "SES",
+        "message": "SES_F62C44B7C6EB49138B553CCD7EA81D40 active (UAV-006 \u2194 UAV-010)."
+    },
+    {
+        "time": 53.0,
+        "tag": "SES",
+        "message": "SES_C0475BA180114772B425B6EBEEE0D5CD active (UAV-006 \u2194 UAV-007)."
+    },
+    {
+        "time": 59.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    },
+    {
+        "time": 88.0,
+        "tag": "SES",
+        "message": "SES_668A62C27731440081B16119673AF459 active (UAV-006 \u2194 UAV-009)."
+    },
+    {
+        "time": 102.0,
+        "tag": "SES",
+        "message": "SES_44F0FD92363C438C8DE61E2A06DA63CE active (UAV-002 \u2194 UAV-009)."
+    },
+    {
+        "time": 112.0,
+        "tag": "SES",
+        "message": "SES_0B55615C2D8E444AAD78BAFD52255661 active (UAV-004 \u2194 UAV-009)."
+    },
+    {
+        "time": 126.0,
+        "tag": "SES",
+        "message": "SES_C10DDBB0A75C4E9893FBDF577FAB3598 active (UAV-004 \u2194 UAV-007)."
+    },
+    {
+        "time": 127.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    },
+    {
+        "time": 127.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    },
+    {
+        "time": 127.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    },
+    {
+        "time": 127.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    },
+    {
+        "time": 127.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    },
+    {
+        "time": 137.0,
+        "tag": "SES",
+        "message": "SES_1FD48FBEE95242C78373A6C747F887C6 active (UAV-005 \u2194 UAV-010)."
+    },
+    {
+        "time": 164.0,
+        "tag": "SES",
+        "message": "SES_BC5DA6B446784AFE882BB77BE79B6295 active (UAV-005 \u2194 UAV-003)."
+    },
+    {
+        "time": 208.0,
+        "tag": "ERR",
+        "message": "Session already exists."
+    }
+]

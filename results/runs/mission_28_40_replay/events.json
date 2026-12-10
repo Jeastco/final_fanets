@@ -1,0 +1,827 @@
+[
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Infrastructure ready."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Real NetworkModel initialized."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Populated 40 UAVs."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-001 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-002 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-003 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-004 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-005 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-006 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-007 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-008 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-009 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-010 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-011 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-012 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-013 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-014 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-015 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-016 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-017 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-018 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-019 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-020 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-021 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-022 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-023 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-024 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-025 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-026 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-027 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-028 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-029 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-030 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-031 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-032 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-033 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-034 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-035 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-036 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-037 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-038 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-039 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-040 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-001."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-002."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-003."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-004."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-005."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-006."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-007."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-008."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-009."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-010."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-011."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-012."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-013."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-014."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-015."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-016."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-017."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-018."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-019."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-020."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-021."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-022."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-023."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-024."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-025."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-026."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-027."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-028."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-029."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-030."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-031."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-032."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-033."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-034."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-035."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-036."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-037."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-038."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-039."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-040."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_EED278C751414E8291100A51858790D3 active (UAV-001 \u2194 UAV-002)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_039F8B0A6D4448F8B19C5B5B428ECF57 active (UAV-003 \u2194 UAV-004)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_67FDF24AB86141A4A1B9D4742D840711 active (UAV-005 \u2194 UAV-006)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_079872BA9615441CB26DA3D90CEA575A active (UAV-007 \u2194 UAV-008)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_0E1C1D82F4944A7EA0A8C890148B9185 active (UAV-009 \u2194 UAV-010)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_4AF6FB1A5E8647F481BAD49C80B3C32E active (UAV-011 \u2194 UAV-012)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_486CE32B380A4F7F89B6E3ACA0CC3F24 active (UAV-013 \u2194 UAV-014)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_E93A509E30DE4F4AAF4725573EA3D6AD active (UAV-015 \u2194 UAV-016)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_F3A0AF03CC5744C0AB08B1CA721C2077 active (UAV-017 \u2194 UAV-018)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_15765258F2BD4783A44CEA197ADFCCC0 active (UAV-019 \u2194 UAV-020)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_CE73B68CD3A441D7BE41332D488BE711 active (UAV-021 \u2194 UAV-022)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_72AC909FD33246F091361173847C9A45 active (UAV-023 \u2194 UAV-024)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_BCD14F4B8091471AB1FE4D860B3BA996 active (UAV-025 \u2194 UAV-026)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_A71F1FF84C60494B852B65ABF05545E0 active (UAV-027 \u2194 UAV-028)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_32E884D1B597404BAFB01409E0CF9C05 active (UAV-029 \u2194 UAV-030)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_0C0D68A5D89A4514B3EBD59EC3C68599 active (UAV-031 \u2194 UAV-032)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_73B8BCD380B0400CA0317197C9CF511F active (UAV-033 \u2194 UAV-034)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_5987A23481B04A16BB86AB5CBE2E1CF2 active (UAV-035 \u2194 UAV-036)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_CE25EFB7063F45B8B9486FE96CE9AB04 active (UAV-037 \u2194 UAV-038)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_3B6B075C74E0470AA5BAD742209ED869 active (UAV-039 \u2194 UAV-040)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Mission MISSION_20261210_064208 started."
+    },
+    {
+        "time": 5.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 40 UAV(s)."
+    },
+    {
+        "time": 5.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 7.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 9.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: ECDH Session Rekey."
+    },
+    {
+        "time": 11.0,
+        "tag": "SES",
+        "message": "Countermeasure: session SES_EED278C751414E8291100A51858790D3 rekeyed via ECDH/HKDF."
+    },
+    {
+        "time": 11.0,
+        "tag": "SEC",
+        "message": "Security Outcome: RECOVERED. Attack mitigated."
+    },
+    {
+        "time": 11.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 24.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 40 UAV(s)."
+    },
+    {
+        "time": 24.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 26.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 28.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 28.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 28.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: ECDH Session Rekey."
+    },
+    {
+        "time": 30.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 30.0,
+        "tag": "SES",
+        "message": "Countermeasure: session SES_EED278C751414E8291100A51858790D3 rekeyed via ECDH/HKDF."
+    },
+    {
+        "time": 30.0,
+        "tag": "SEC",
+        "message": "Security Outcome: RECOVERED. Attack mitigated."
+    },
+    {
+        "time": 30.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 41.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 41.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 43.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 45.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: ECDH Session Rekey."
+    },
+    {
+        "time": 46.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 46.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 47.0,
+        "tag": "SES",
+        "message": "Countermeasure: session SES_EED278C751414E8291100A51858790D3 rekeyed via ECDH/HKDF."
+    },
+    {
+        "time": 47.0,
+        "tag": "SEC",
+        "message": "Security Outcome: RECOVERED. Attack mitigated."
+    },
+    {
+        "time": 47.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 80.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 80.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 82.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 84.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: ECDH Session Rekey."
+    },
+    {
+        "time": 84.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 84.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 86.0,
+        "tag": "SES",
+        "message": "Countermeasure: session SES_EED278C751414E8291100A51858790D3 rekeyed via ECDH/HKDF."
+    },
+    {
+        "time": 86.0,
+        "tag": "SEC",
+        "message": "Security Outcome: RECOVERED. Attack mitigated."
+    },
+    {
+        "time": 86.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 89.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 89.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 91.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 93.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: ECDH Session Rekey."
+    },
+    {
+        "time": 95.0,
+        "tag": "SES",
+        "message": "Countermeasure: session SES_EED278C751414E8291100A51858790D3 rekeyed via ECDH/HKDF."
+    },
+    {
+        "time": 95.0,
+        "tag": "SEC",
+        "message": "Security Outcome: RECOVERED. Attack mitigated."
+    },
+    {
+        "time": 95.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 141.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 141.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 143.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 145.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 145.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 145.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: ECDH Session Rekey."
+    },
+    {
+        "time": 146.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 146.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 147.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 147.0,
+        "tag": "SES",
+        "message": "Countermeasure: session SES_EED278C751414E8291100A51858790D3 rekeyed via ECDH/HKDF."
+    },
+    {
+        "time": 147.0,
+        "tag": "SEC",
+        "message": "Security Outcome: RECOVERED. Attack mitigated."
+    },
+    {
+        "time": 147.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 242.0,
+        "tag": "ATK",
+        "message": "Launching REPLAY against 1 UAV(s)."
+    },
+    {
+        "time": 242.0,
+        "tag": "SEC",
+        "message": "Replay attack initiated."
+    },
+    {
+        "time": 244.0,
+        "tag": "SEC",
+        "message": "Replay detected: Nonce validation failed."
+    },
+    {
+        "time": 246.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: ECDH Session Rekey."
+    },
+    {
+        "time": 248.0,
+        "tag": "SES",
+        "message": "Countermeasure: session SES_EED278C751414E8291100A51858790D3 rekeyed via ECDH/HKDF."
+    },
+    {
+        "time": 248.0,
+        "tag": "SEC",
+        "message": "Security Outcome: RECOVERED. Attack mitigated."
+    },
+    {
+        "time": 248.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    }
+]

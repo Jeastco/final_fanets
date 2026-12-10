@@ -1,0 +1,110 @@
+{
+    "initial_condition": "NORMAL",
+    "experimental_condition": "REPLAY",
+    "attack_start_s": 176.0,
+    "attack_end_s": 182.0,
+    "detection_status": "DETECTED",
+    "countermeasure_status": "COMPLETED",
+    "crypto_mechanism": "ECDH Session Rekey",
+    "security_outcome": "RECOVERED",
+    "affected_uavs": [
+        "UAV-002"
+    ],
+    "attacks": {
+        "JAMMING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "REPLAY": {
+            "launches": 6,
+            "malicious_attempts": 1,
+            "detected": 1,
+            "rejected": 1,
+            "mitigation_attempts": 1,
+            "mitigation_successes": 1,
+            "mitigation_failures": 0
+        },
+        "SPOOFING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "DOS": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        }
+    },
+    "trace": [
+        {
+            "time_s": 4.0,
+            "event": "MANUAL_STOP",
+            "details": {
+                "outcome": "ABORTED"
+            }
+        },
+        {
+            "time_s": 139.0,
+            "event": "MANUAL_STOP",
+            "details": {
+                "outcome": "ABORTED"
+            }
+        },
+        {
+            "time_s": 146.0,
+            "event": "MANUAL_STOP",
+            "details": {
+                "outcome": "ABORTED"
+            }
+        },
+        {
+            "time_s": 151.0,
+            "event": "MANUAL_STOP",
+            "details": {
+                "outcome": "ABORTED"
+            }
+        },
+        {
+            "time_s": 163.0,
+            "event": "MANUAL_STOP",
+            "details": {
+                "outcome": "ABORTED"
+            }
+        },
+        {
+            "time_s": 178.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 180.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "ECDH Session Rekey"
+            }
+        },
+        {
+            "time_s": 182.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "RECOVERED"
+            }
+        }
+    ]
+}

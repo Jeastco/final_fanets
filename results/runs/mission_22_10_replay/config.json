@@ -1,0 +1,13 @@
+{
+    "mission_id": "MISSION_20261210_054835",
+    "initial_condition": "NORMAL",
+    "experimental_condition": "REPLAY",
+    "scenario_dropdown": "REPLAY",
+    "repetition": "R01",
+    "uav_count": 10,
+    "duration_s": 300.0,
+    "seed": 2001,
+    "attack_start_s": 128.0,
+    "attack_end_s": 134.0,
+    "completion_status": "COMPLETE"
+}

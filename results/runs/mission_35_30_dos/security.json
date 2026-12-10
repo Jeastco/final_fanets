@@ -1,0 +1,1157 @@
+{
+    "initial_condition": "NORMAL",
+    "experimental_condition": "DOS",
+    "attack_start_s": 231.0,
+    "attack_end_s": 231.0,
+    "detection_status": "PENDING",
+    "countermeasure_status": "COMPLETED",
+    "crypto_mechanism": "None",
+    "security_outcome": "CONTAINED",
+    "affected_uavs": [
+        "UAV-003"
+    ],
+    "attacks": {
+        "JAMMING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "REPLAY": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "SPOOFING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "DOS": {
+            "launches": 100,
+            "malicious_attempts": 100,
+            "detected": 75,
+            "rejected": 28,
+            "mitigation_attempts": 28,
+            "mitigation_successes": 28,
+            "mitigation_failures": 0
+        }
+    },
+    "trace": [
+        {
+            "time_s": 10.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 12.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 14.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 83.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 85.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 87.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 150.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 152.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 154.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 201.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 203.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 203.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 203.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 203.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 203.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 203.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 204.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 204.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 204.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 204.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 204.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 204.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 205.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 205.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 205.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 205.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 205.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 213.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 214.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 214.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 215.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 215.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 215.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 215.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 215.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 215.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 216.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 216.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 216.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 216.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 216.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 216.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 216.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 216.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 217.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 218.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 219.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 220.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 220.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 220.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 220.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 220.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 220.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 221.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 221.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 221.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 221.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 221.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 221.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 225.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 225.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 225.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 225.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 226.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 226.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 226.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 226.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 226.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 227.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 228.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 229.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 230.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 231.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 231.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 231.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 231.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 231.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 231.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 231.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "mission_id": "MISSION_20261210_090212",
+    "initial_condition": "NORMAL",
+    "experimental_condition": "SPOOFING",
+    "scenario_dropdown": "SPOOFING",
+    "repetition": "R01",
+    "uav_count": 10,
+    "duration_s": 300.0,
+    "seed": 2001,
+    "attack_start_s": 191.0,
+    "attack_end_s": 197.0,
+    "completion_status": "COMPLETE"
+}

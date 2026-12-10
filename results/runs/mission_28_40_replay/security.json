@@ -1,0 +1,223 @@
+{
+    "initial_condition": "NORMAL",
+    "experimental_condition": "REPLAY",
+    "attack_start_s": 242.0,
+    "attack_end_s": 248.0,
+    "detection_status": "DETECTED",
+    "countermeasure_status": "COMPLETED",
+    "crypto_mechanism": "ECDH Session Rekey",
+    "security_outcome": "RECOVERED",
+    "affected_uavs": [
+        "UAV-009"
+    ],
+    "attacks": {
+        "JAMMING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "REPLAY": {
+            "launches": 12,
+            "malicious_attempts": 12,
+            "detected": 9,
+            "rejected": 7,
+            "mitigation_attempts": 7,
+            "mitigation_successes": 7,
+            "mitigation_failures": 0
+        },
+        "SPOOFING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "DOS": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        }
+    },
+    "trace": [
+        {
+            "time_s": 7.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 9.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "ECDH Session Rekey"
+            }
+        },
+        {
+            "time_s": 11.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "RECOVERED"
+            }
+        },
+        {
+            "time_s": 26.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 28.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "ECDH Session Rekey"
+            }
+        },
+        {
+            "time_s": 30.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 30.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "RECOVERED"
+            }
+        },
+        {
+            "time_s": 43.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 45.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "ECDH Session Rekey"
+            }
+        },
+        {
+            "time_s": 47.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "RECOVERED"
+            }
+        },
+        {
+            "time_s": 82.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 84.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "ECDH Session Rekey"
+            }
+        },
+        {
+            "time_s": 86.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "RECOVERED"
+            }
+        },
+        {
+            "time_s": 91.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 93.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "ECDH Session Rekey"
+            }
+        },
+        {
+            "time_s": 95.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "RECOVERED"
+            }
+        },
+        {
+            "time_s": 143.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 145.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "ECDH Session Rekey"
+            }
+        },
+        {
+            "time_s": 147.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 147.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "RECOVERED"
+            }
+        },
+        {
+            "time_s": 244.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "REPLAY",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 246.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "ECDH Session Rekey"
+            }
+        },
+        {
+            "time_s": 248.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "RECOVERED"
+            }
+        }
+    ]
+}

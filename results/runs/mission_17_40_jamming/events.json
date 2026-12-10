@@ -1,0 +1,1137 @@
+[
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Infrastructure ready."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Real NetworkModel initialized."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Populated 40 UAVs."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-001 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-002 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-003 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-004 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-005 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-006 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-007 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-008 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-009 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-010 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-011 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-012 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-013 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-014 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-015 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-016 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-017 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-018 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-019 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-020 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-021 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-022 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-023 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-024 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-025 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-026 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-027 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-028 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-029 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-030 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-031 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-032 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-033 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-034 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-035 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-036 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-037 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-038 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-039 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-040 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-001."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-002."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-003."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-004."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-005."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-006."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-007."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-008."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-009."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-010."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-011."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-012."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-013."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-014."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-015."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-016."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-017."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-018."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-019."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-020."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-021."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-022."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-023."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-024."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-025."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-026."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-027."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-028."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-029."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-030."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-031."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-032."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-033."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-034."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-035."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-036."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-037."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-038."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-039."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-040."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_21A6854B612A4B8DAD5B3F9CB383D21A active (UAV-001 \u2194 UAV-002)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_1DCDEB2A9F4C45399AC7694F25E3372C active (UAV-003 \u2194 UAV-004)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_CA443BA22CAD41E29010CDAD49106F7E active (UAV-005 \u2194 UAV-006)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_F0E4D15ABBCF429B9FEE686501418616 active (UAV-007 \u2194 UAV-008)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_C945550F3FF74636869D91609BBEA35A active (UAV-009 \u2194 UAV-010)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_589B65231CF54E078EE471582E9542D2 active (UAV-011 \u2194 UAV-012)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_4C208D55E76841A2B45526CAC10B3785 active (UAV-013 \u2194 UAV-014)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_E2ACD1389C8C455BA9303A539A45A2D9 active (UAV-015 \u2194 UAV-016)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_326127BEFE374F2CAED7166A52994E96 active (UAV-017 \u2194 UAV-018)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_68F31404B050489695666E4027957A7E active (UAV-019 \u2194 UAV-020)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_D218033A452D4D51A57CE80D46367BE7 active (UAV-021 \u2194 UAV-022)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_4695642F58D04FFE96F7B16222AF5211 active (UAV-023 \u2194 UAV-024)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_4B1776B663364327802628C387CEB212 active (UAV-025 \u2194 UAV-026)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_C069583528E945D08D46A89581B05F9B active (UAV-027 \u2194 UAV-028)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_F3516A76F2894A1891F0722864012D58 active (UAV-029 \u2194 UAV-030)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_53D31823725640B090DF2EABE5C3EAC7 active (UAV-031 \u2194 UAV-032)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_F6F02FD8444C47F6A7A2C967CD8BFCCF active (UAV-033 \u2194 UAV-034)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_260945BC42AB435C9FA3080720D12438 active (UAV-035 \u2194 UAV-036)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_3B22AB21D1DA4A2A8C50B67B3A567B3E active (UAV-037 \u2194 UAV-038)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SES",
+        "message": "SES_7DE9330F9290462BB5BA4EB3380AF37B active (UAV-039 \u2194 UAV-040)."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Mission MISSION_20261210_043345 started."
+    },
+    {
+        "time": 2.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 2.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 4.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 6.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 8.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 8.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 10.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 10.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 12.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 14.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 16.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 16.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 18.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 18.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 20.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 22.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 23.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 23.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 28.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 28.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 29.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 31.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 33.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 33.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 39.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 1 UAV(s)."
+    },
+    {
+        "time": 39.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 41.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 43.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 45.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 45.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 139.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 1 UAV(s)."
+    },
+    {
+        "time": 139.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 141.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 143.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 144.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 1 UAV(s)."
+    },
+    {
+        "time": 144.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 145.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 145.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 147.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 1 UAV(s)."
+    },
+    {
+        "time": 147.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 149.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 151.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 153.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 153.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 157.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 1 UAV(s)."
+    },
+    {
+        "time": 157.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 159.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 161.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 163.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 163.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 163.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 163.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 165.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 167.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 167.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 167.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 168.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 168.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 169.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 169.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 169.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 169.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 169.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 169.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 169.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 169.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 170.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 170.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 170.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 170.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 170.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 170.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 171.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 171.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 171.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 171.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 171.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 171.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 171.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 171.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 171.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 171.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 172.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 172.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 172.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 172.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 172.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 172.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 172.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 172.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 173.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 173.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 173.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 173.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 173.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 173.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 174.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 174.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 174.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 175.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 175.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 175.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 176.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 176.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 177.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 177.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 177.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 177.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 177.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 177.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 177.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 177.0,
+        "tag": "ATK",
+        "message": "Launching JAMMING against 40 UAV(s)."
+    },
+    {
+        "time": 177.0,
+        "tag": "SEC",
+        "message": "Jamming active: range 200m \u2192 50m (real NetworkModel)"
+    },
+    {
+        "time": 178.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 179.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 179.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 179.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 179.0,
+        "tag": "SEC",
+        "message": "Jamming detected: Packet Delivery Ratio dropped."
+    },
+    {
+        "time": 180.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 181.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 181.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: FHSS / Channel Switch."
+    },
+    {
+        "time": 181.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 181.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    }
+]

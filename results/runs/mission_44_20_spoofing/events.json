@@ -1,0 +1,422 @@
+[
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Infrastructure ready."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Real NetworkModel initialized."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Populated 20 UAVs."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-001 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-002 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-003 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-004 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-005 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-006 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-007 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-008 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-009 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-010 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-011 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-012 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-013 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-014 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-015 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-016 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-017 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-018 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-019 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "AUTH",
+        "message": "UAV-020 authenticated."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-001."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-002."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-003."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-004."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-005."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-006."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-007."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-008."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-009."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-010."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-011."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-012."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-013."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-014."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-015."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-016."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-017."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-018."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-019."
+    },
+    {
+        "time": 0.0,
+        "tag": "TKT",
+        "message": "Ticket issued to UAV-020."
+    },
+    {
+        "time": 0.0,
+        "tag": "SYS",
+        "message": "Mission MISSION_20261210_092819 started."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_E3F69F231BE6490889969DC8FFDF9AFB active (UAV-001 \u2194 UAV-002)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_6E692CFED79B4AF9BCA8196C1FFC2AC1 active (UAV-003 \u2194 UAV-004)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_0A2D725DB775431FAF0E73CA5CD48EB8 active (UAV-005 \u2194 UAV-006)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_196028E6A93A402C87790713173F7325 active (UAV-007 \u2194 UAV-008)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_40BFB8E535C949548306F02F537462C6 active (UAV-009 \u2194 UAV-010)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_889886A7BD744B81AF07BD6F28A2C155 active (UAV-011 \u2194 UAV-012)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_F098A5A625924F03B430B883EB0F5636 active (UAV-013 \u2194 UAV-014)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_4F1D242B8278454A8C41742750E33822 active (UAV-015 \u2194 UAV-016)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_88C131774F7A46019F4E296FA985B201 active (UAV-017 \u2194 UAV-018)."
+    },
+    {
+        "time": 3.0,
+        "tag": "SES",
+        "message": "SES_1AECCDE9E71B4D4EAB15D4468039570F active (UAV-019 \u2194 UAV-020)."
+    },
+    {
+        "time": 10.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 20 UAV(s)."
+    },
+    {
+        "time": 10.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 12.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 14.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 16.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 16.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 99.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 20 UAV(s)."
+    },
+    {
+        "time": 99.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 101.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 103.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 105.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 105.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 131.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 20 UAV(s)."
+    },
+    {
+        "time": 131.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 133.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 135.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 137.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 137.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 147.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 20 UAV(s)."
+    },
+    {
+        "time": 147.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 149.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 151.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 153.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 153.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    },
+    {
+        "time": 235.0,
+        "tag": "ATK",
+        "message": "Launching SPOOFING against 20 UAV(s)."
+    },
+    {
+        "time": 235.0,
+        "tag": "SEC",
+        "message": "Spoofing attack initiated."
+    },
+    {
+        "time": 237.0,
+        "tag": "SEC",
+        "message": "Spoofing detected: Signature verification failed."
+    },
+    {
+        "time": 239.0,
+        "tag": "SEC",
+        "message": "Deploying countermeasure: CA Certificate Revocation."
+    },
+    {
+        "time": 241.0,
+        "tag": "SEC",
+        "message": "Security Outcome: CONTAINED. Attack mitigated."
+    },
+    {
+        "time": 241.0,
+        "tag": "ATK",
+        "message": "Attack resolved and automatically stopped."
+    }
+]

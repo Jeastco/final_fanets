@@ -1,0 +1,13 @@
+{
+    "mission_id": "MISSION_20261210_075428",
+    "initial_condition": "NORMAL",
+    "experimental_condition": "DOS",
+    "scenario_dropdown": "DOS",
+    "repetition": "R01",
+    "uav_count": 30,
+    "duration_s": 300.0,
+    "seed": 2001,
+    "attack_start_s": 231.0,
+    "attack_end_s": 231.0,
+    "completion_status": "COMPLETE"
+}

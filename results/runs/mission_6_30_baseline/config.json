@@ -1,0 +1,8 @@
+{
+    "mission_id": "MISSION_20261209_133943",
+    "scenario": "BASELINE",
+    "repetition": "R01",
+    "uav_count": 30,
+    "duration_s": 300.0,
+    "seed": 2001
+}

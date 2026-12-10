@@ -1,0 +1,141 @@
+{
+    "initial_condition": "NORMAL",
+    "experimental_condition": "JAMMING",
+    "attack_start_s": 113.0,
+    "attack_end_s": 119.0,
+    "detection_status": "DETECTED",
+    "countermeasure_status": "COMPLETED",
+    "crypto_mechanism": "FHSS / Channel Switch",
+    "security_outcome": "CONTAINED",
+    "affected_uavs": [
+        "UAV-008"
+    ],
+    "attacks": {
+        "JAMMING": {
+            "launches": 4,
+            "malicious_attempts": 13,
+            "detected": 4,
+            "rejected": 0,
+            "mitigation_attempts": 4,
+            "mitigation_successes": 4,
+            "mitigation_failures": 0
+        },
+        "REPLAY": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "SPOOFING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "DOS": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        }
+    },
+    "trace": [
+        {
+            "time_s": 21.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "JAMMING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 23.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "FHSS / Channel Switch"
+            }
+        },
+        {
+            "time_s": 25.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 38.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "JAMMING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 40.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "FHSS / Channel Switch"
+            }
+        },
+        {
+            "time_s": 42.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 49.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "JAMMING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 51.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "FHSS / Channel Switch"
+            }
+        },
+        {
+            "time_s": 53.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 115.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "JAMMING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 117.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "FHSS / Channel Switch"
+            }
+        },
+        {
+            "time_s": 119.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        }
+    ]
+}

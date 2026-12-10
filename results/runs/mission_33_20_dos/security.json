@@ -1,0 +1,182 @@
+{
+    "initial_condition": "NORMAL",
+    "experimental_condition": "MIXED_ATTACK",
+    "attack_start_s": 252.0,
+    "attack_end_s": 258.0,
+    "detection_status": "DETECTED",
+    "countermeasure_status": "COMPLETED",
+    "crypto_mechanism": "Rate Limiting & PoW",
+    "security_outcome": "CONTAINED",
+    "affected_uavs": [
+        "UAV-001",
+        "UAV-002",
+        "UAV-003",
+        "UAV-004",
+        "UAV-005",
+        "UAV-006",
+        "UAV-007",
+        "UAV-008",
+        "UAV-009",
+        "UAV-010",
+        "UAV-011",
+        "UAV-012",
+        "UAV-013",
+        "UAV-014",
+        "UAV-015",
+        "UAV-016",
+        "UAV-017",
+        "UAV-018",
+        "UAV-019",
+        "UAV-020"
+    ],
+    "attacks": {
+        "JAMMING": {
+            "launches": 1,
+            "malicious_attempts": 20,
+            "detected": 1,
+            "rejected": 0,
+            "mitigation_attempts": 1,
+            "mitigation_successes": 1,
+            "mitigation_failures": 0
+        },
+        "REPLAY": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "SPOOFING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "DOS": {
+            "launches": 5,
+            "malicious_attempts": 5,
+            "detected": 4,
+            "rejected": 4,
+            "mitigation_attempts": 4,
+            "mitigation_successes": 4,
+            "mitigation_failures": 0
+        }
+    },
+    "trace": [
+        {
+            "time_s": 7.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "JAMMING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 9.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "FHSS / Channel Switch"
+            }
+        },
+        {
+            "time_s": 11.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 20.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 22.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 24.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 31.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 33.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 35.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 139.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 141.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 143.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 254.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "DOS",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 256.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "Rate Limiting & PoW"
+            }
+        },
+        {
+            "time_s": 258.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        }
+    ]
+}

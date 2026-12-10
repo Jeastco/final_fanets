@@ -1,0 +1,220 @@
+{
+    "initial_condition": "NORMAL",
+    "experimental_condition": "SPOOFING",
+    "attack_start_s": 249.0,
+    "attack_end_s": 255.0,
+    "detection_status": "DETECTED",
+    "countermeasure_status": "COMPLETED",
+    "crypto_mechanism": "CA Certificate Revocation",
+    "security_outcome": "CONTAINED",
+    "affected_uavs": [
+        "UAV-001",
+        "UAV-002",
+        "UAV-003",
+        "UAV-004",
+        "UAV-005",
+        "UAV-006",
+        "UAV-007",
+        "UAV-008",
+        "UAV-009",
+        "UAV-010",
+        "UAV-011",
+        "UAV-012",
+        "UAV-013",
+        "UAV-014",
+        "UAV-015",
+        "UAV-016",
+        "UAV-017",
+        "UAV-018",
+        "UAV-019",
+        "UAV-020",
+        "UAV-021",
+        "UAV-022",
+        "UAV-023",
+        "UAV-024",
+        "UAV-025",
+        "UAV-026",
+        "UAV-027",
+        "UAV-028",
+        "UAV-029",
+        "UAV-030",
+        "UAV-031",
+        "UAV-032",
+        "UAV-033",
+        "UAV-034",
+        "UAV-035",
+        "UAV-036",
+        "UAV-037",
+        "UAV-038",
+        "UAV-039",
+        "UAV-040",
+        "UAV-041",
+        "UAV-042",
+        "UAV-043",
+        "UAV-044",
+        "UAV-045",
+        "UAV-046",
+        "UAV-047",
+        "UAV-048",
+        "UAV-049",
+        "UAV-050"
+    ],
+    "attacks": {
+        "JAMMING": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "REPLAY": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        },
+        "SPOOFING": {
+            "launches": 7,
+            "malicious_attempts": 203,
+            "detected": 6,
+            "rejected": 152,
+            "mitigation_attempts": 5,
+            "mitigation_successes": 5,
+            "mitigation_failures": 0
+        },
+        "DOS": {
+            "launches": 0,
+            "malicious_attempts": 0,
+            "detected": 0,
+            "rejected": 0,
+            "mitigation_attempts": 0,
+            "mitigation_successes": 0,
+            "mitigation_failures": 0
+        }
+    },
+    "trace": [
+        {
+            "time_s": 6.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "SPOOFING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 8.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "CA Certificate Revocation"
+            }
+        },
+        {
+            "time_s": 10.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 14.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "SPOOFING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 16.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "CA Certificate Revocation"
+            }
+        },
+        {
+            "time_s": 18.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 98.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "SPOOFING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 100.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "CA Certificate Revocation"
+            }
+        },
+        {
+            "time_s": 101.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "SPOOFING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 102.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 106.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "SPOOFING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 108.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "CA Certificate Revocation"
+            }
+        },
+        {
+            "time_s": 110.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        },
+        {
+            "time_s": 251.0,
+            "event": "DETECTION",
+            "details": {
+                "attack": "SPOOFING",
+                "status": "DETECTED"
+            }
+        },
+        {
+            "time_s": 253.0,
+            "event": "COUNTERMEASURE_START",
+            "details": {
+                "mechanism": "CA Certificate Revocation"
+            }
+        },
+        {
+            "time_s": 255.0,
+            "event": "OUTCOME_RESOLVED",
+            "details": {
+                "outcome": "CONTAINED"
+            }
+        }
+    ]
+}
