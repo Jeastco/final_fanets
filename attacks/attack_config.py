@@ -369,11 +369,13 @@ class AttackScenarioRegistry:
     ) -> Optional[AttackScenarioConfig]:
         return self._scenarios.get(scenario_id)
 
-    def get_all(self) -> Listreturn list(
+    def get_all(self) -> List[AttackScenarioConfig]:
+        return list(
             self._scenarios.values()
         )
 
-    def get_enabled(self) -> Listreturn [
+    def get_enabled(self) -> List[AttackScenarioConfig]:
+        return [
             scenario
             for scenario in self._scenarios.values()
             if scenario.enabled
@@ -382,7 +384,8 @@ class AttackScenarioRegistry:
     def get_by_type(
         self,
         attack_type: AttackType,
-    ) -> Listreturn [
+    ) -> List[AttackScenarioConfig]:
+        return [
             scenario
             for scenario in self._scenarios.values()
             if scenario.attack_type == attack_type

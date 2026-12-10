@@ -261,7 +261,8 @@ class UAVPopulation:
     # INITIALISATION
     # ========================================================
 
-    def initialize(self) -> Listif self.nodes:
+    def initialize(self) -> List[UAVNode]:
+        if self.nodes:
             raise UAVPopulationError(
                 "UAV population already initialized."
             )
@@ -627,9 +628,11 @@ class UAVPopulation:
                 f"Unknown UAV node: {node_id}"
             ) from exc
 
-    def get_all_nodes(self) -> Listreturn list(self.nodes.values())
+    def get_all_nodes(self) -> List[UAVNode]:
+        return list(self.nodes.values())
 
-    def get_active_nodes(self) -> Listreturn [
+    def get_active_nodes(self) -> List[UAVNode]:
+        return [
             node
             for node in self.nodes.values()
             if node.active
