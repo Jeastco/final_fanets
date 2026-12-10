@@ -1,4 +1,4 @@
-"""SAR-Sec Mission Console - Threaded Campaign Version"""
+"""SAR-Sec Mission Console - Security Response Version"""
 from __future__ import annotations
 import os, sys, csv, json, math, time, base64, random, secrets, threading
 from dataclasses import dataclass, field
@@ -28,6 +28,15 @@ try:
     from attacks.attack_models import (
         AttackConfiguration, AttackType, AttackSeverity,
     )
+    # Try to use the real SimulationEngine
+    try:
+        from simulation.simulation_config import create_default_simulation_config
+        from simulation.simulation_context import create_simulation_context
+        from simulation.uav_population import UAVPopulation
+        from simulation.network_model import NetworkModel
+        HAS_SIMULATION = True
+    except ImportError:
+        HAS_SIMULATION = False
 except ImportError as e:
     print(f"Import Error: {e}")
     sys.exit(1)
@@ -47,8 +56,9 @@ IDLE_POWER_W = 0.1
 ATTACK_AUTO_STOP_S = 60
 
 CAMPAIGN_POPULATIONS = [10, 20, 30, 40, 50]
-CAMPAIGN_CONDITIONS = ["NORMAL", "JAMMING", "REPLAY", "SPOOFING", "DOS"]
-CAMPAIGN_REPETITIONS = 5
+CAMPAIGN_CONDITIONS = ["BASELINE", "JAMMING", "REPLAY", "SPOOFING", "DOS"]
+CAMPAIGN_REPETITIONS = 2
+RANDOM_SEEDS = [101, 202]
 
 # Colors
 BG_DARK       = '#05080D'
@@ -168,6 +178,12 @@ class Session:
     msgs_sent: int = 0
     msgs_received: int = 0
 
+@dataclass
+class AttackWindow:
+    pre: Dict[str, Any] = field(default_factory=lambda: {"sent": 0, "recv": 0, "drop": 0})
+    during: Dict[str, Any] = field(default_factory=lambda: {"sent": 0, "recv": 0, "drop": 0})
+    post: Dict[str, Any] = field(default_factory=lambda: {"sent": 0, "recv": 0, "drop": 0})
+
 # ============================================================================
 # METRICS
 # ============================================================================
@@ -197,9 +213,6 @@ class Metrics:
         self.e_rx_j = 0.0
         self.e_proc_j = 0.0
         self.e_idle_j = 0.0
-        self.attack_attempts = 0
-        self.attacks_detected = 0
-        self.attacks_rejected = 0
 
     def avg(self, lst):
         return sum(lst) / len(lst) if lst else 0.0
@@ -217,6 +230,43 @@ class Metrics:
         self.e_idle_j += duration_s * IDLE_POWER_W
 
 # ============================================================================
+# ATTACK REGISTRY
+# ============================================================================
+class AttackRegistry:
+    def __init__(self):
+        self.data = {
+            "JAMMING": {"launches": 0, "malicious_attempts": 0, "detected": 0, "rejected": 0, "mitigation_attempts": 0, "mitigation_successes": 0, "mitigation_failures": 0},
+            "REPLAY": {"launches": 0, "malicious_attempts": 0, "detected": 0, "rejected": 0, "mitigation_attempts": 0, "mitigation_successes": 0, "mitigation_failures": 0},
+            "SPOOFING": {"launches": 0, "malicious_attempts": 0, "detected": 0, "rejected": 0, "mitigation_attempts": 0, "mitigation_successes": 0, "mitigation_failures": 0},
+            "DOS": {"launches": 0, "malicious_attempts": 0, "detected": 0, "rejected": 0, "mitigation_attempts": 0, "mitigation_successes": 0, "mitigation_failures": 0},
+        }
+        self.trace: List[Dict[str, Any]] = []
+
+    def launch(self, attack_type: str):
+        self.data[attack_type]["launches"] += 1
+
+    def record_attempts(self, attack_type: str, count: int):
+        self.data[attack_type]["malicious_attempts"] += count
+
+    def record_detection(self, attack_type: str, count: int = 1):
+        self.data[attack_type]["detected"] += count
+
+    def record_rejection(self, attack_type: str, count: int = 1):
+        self.data[attack_type]["rejected"] += count
+
+    def record_mitigation(self, attack_type: str, success: bool):
+        self.data[attack_type]["mitigation_attempts"] += 1
+        if success:
+            self.data[attack_type]["mitigation_successes"] += 1
+        else:
+            self.data[attack_type]["mitigation_failures"] += 1
+
+    def reset(self):
+        for k in self.data:
+            self.data[k] = {kk: 0 for kk in self.data[k]}
+        self.trace.clear()
+
+# ============================================================================
 # MAIN DASHBOARD
 # ============================================================================
 class DashboardApp(tk.Tk):
@@ -225,7 +275,7 @@ class DashboardApp(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("SAR-Sec | Research Console")
-        self.geometry("1500x900")
+        self.geometry("1500x950")
         self.configure(bg=BG_DARK)
         self.protocol("WM_DELETE_WINDOW", self.on_close)
 
@@ -245,22 +295,27 @@ class DashboardApp(tk.Tk):
         # Attack state
         self.attack_active = False
         self.attack_type = "NONE"
-        self.jamming_active = False
         self.attack_started_at: Optional[float] = None
         self.attack_ended_at: Optional[float] = None
-        self.attack_registry: Dict[str, Dict[str, Any]] = {
-            "JAMMING": {"launches": 0, "detections": 0, "rejections": 0},
-            "REPLAY": {"launches": 0, "detections": 0, "rejections": 0},
-            "SPOOFING": {"launches": 0, "detections": 0, "rejections": 0},
-            "DOS": {"launches": 0, "detections": 0, "rejections": 0},
-        }
-        self.attack_trace: List[Dict[str, Any]] = []
+        self.attack_targets: List[str] = []
+        self.attack_window = AttackWindow()
+        self.attack_registry = AttackRegistry()
+
+        # Security Response Monitor state
+        self.detection_status = "UNKNOWN"
+        self.countermeasure_status = "NOT_REQUIRED"
+        self.security_outcome = "UNVERIFIED"
 
         # Campaign state
         self.campaign_running = False
         self.campaign_stop_requested = False
         self.campaign_resume_available = False
         self.campaign_thread: Optional[threading.Thread] = None
+
+        # Real simulation engine
+        self.sim_context = None
+        self.sim_population = None
+        self.sim_network = None
 
         self.store = None
         self.ca = None
@@ -277,7 +332,6 @@ class DashboardApp(tk.Tk):
         self._update_buttons()
         self.after(100, self._physics_loop)
 
-        # Detect paused campaign from prior session
         state = self._load_campaign_state()
         if state:
             total = len(CAMPAIGN_POPULATIONS) * len(CAMPAIGN_CONDITIONS) * CAMPAIGN_REPETITIONS
@@ -285,11 +339,7 @@ class DashboardApp(tk.Tk):
             if done < total:
                 self.campaign_resume_available = True
                 self._update_buttons()
-                self.log(
-                    "SYS",
-                    f"Paused campaign detected: {done}/{total} runs finished. "
-                    f"Click '▶ Resume Campaign' to continue."
-                )
+                self.log("SYS", f"Paused campaign detected: {done}/{total} runs finished.")
 
     def _init_authorities(self):
         try:
@@ -330,7 +380,7 @@ class DashboardApp(tk.Tk):
         left.pack(side="left", fill="y", padx=(0, 12))
         left.pack_propagate(False)
 
-        right = tk.Frame(body, bg=BG_DARK, width=420)
+        right = tk.Frame(body, bg=BG_DARK, width=440)
         right.pack(side="right", fill="both", padx=(12, 0))
         right.pack_propagate(False)
 
@@ -343,13 +393,13 @@ class DashboardApp(tk.Tk):
         self.btn_pop = self._btn(f1, "+ Populate", self.populate_fleet, BLUE)
 
         f2 = self._card(left, "Mission Control")
-        self.scen_combo = self._combo(f2, ["BASELINE"]); self.scen_combo.set("BASELINE")
-        self.rep_combo = self._combo(f2, ["R01", "R02", "R03", "R04", "R05"]); self.rep_combo.set("R01")
+        self.scen_combo = self._combo(f2, CAMPAIGN_CONDITIONS); self.scen_combo.set("BASELINE")
+        self.rep_combo = self._combo(f2, ["R01", "R02"]); self.rep_combo.set("R01")
         self.btn_start = self._btn(f2, "▶ Start Mission", self.start_mission, GREEN)
         self.btn_end = self._btn(f2, "⏹ End & Save", self.end_mission, RED, state="disabled")
         self.btn_next = self._btn(f2, "🔄 Start Another Mission", self.start_another_mission, CYAN, state="disabled")
         self.btn_pause = self._btn(f2, "⏸ Pause", self.toggle_pause, YELLOW, state="disabled")
-        self.btn_campaign = self._btn(f2, "🎯 Run All 125 Experiments", self._run_experiment_campaign, MAGENTA)
+        self.btn_campaign = self._btn(f2, "🎯 Run All 50 Experiments", self._run_experiment_campaign, MAGENTA)
         self.btn_stop_campaign = self._btn(f2, "🛑 Stop Campaign", self._request_campaign_stop, YELLOW, state="disabled")
         self.btn_resume_campaign = self._btn(f2, "▶ Resume Campaign", self._run_experiment_campaign, CYAN, state="disabled")
 
@@ -388,7 +438,7 @@ class DashboardApp(tk.Tk):
 
         # RIGHT
         topo = self._card(right, "Topology")
-        self.canvas = tk.Canvas(topo, bg=BG_PANEL, height=300, highlightthickness=0)
+        self.canvas = tk.Canvas(topo, bg=BG_PANEL, height=250, highlightthickness=0)
         self.canvas.pack(fill="both", expand=True)
 
         atk = self._card(right, "Threat Simulation")
@@ -397,13 +447,20 @@ class DashboardApp(tk.Tk):
         self.btn_launch = self._btn(atk, "🚀 Launch Attack", self._launch_attack_from_ui, RED)
         self.btn_stop_attack = self._btn(atk, "🛑 Stop Attack", self._stop_attack_from_ui, YELLOW, state="disabled")
 
-        self.attack_pill_var = tk.StringVar(value="● NO ATTACK")
-        self.attack_pill = tk.Label(atk, textvariable=self.attack_pill_var, bg=BG_CARD, fg=GREEN, font=F_HEAD)
-        self.attack_pill.pack(fill="x", pady=(5, 0))
+        # Security Response Monitor
+        mon = self._card(right, "Security Response Monitor")
+        self.mon_vars = {}
+        for key, label in [("attack", "Attack Status"), ("detection", "Detection Status"), ("countermeasure", "Countermeasure Status"), ("outcome", "Security Outcome"), ("affected", "Affected UAVs")]:
+            row = tk.Frame(mon, bg=BG_CARD)
+            row.pack(fill="x", pady=1)
+            tk.Label(row, text=label + ":", bg=BG_CARD, fg=FG_DIM, font=F_SMALL, width=18, anchor="w").pack(side="left")
+            v = tk.StringVar(value="—")
+            self.mon_vars[key] = v
+            tk.Label(row, textvariable=v, bg=BG_CARD, fg=FG_MAIN, font=F_SMALL, anchor="w").pack(side="left", fill="x", expand=True)
 
         info = self._card(right, "Live Metrics")
         self.overview_var = tk.StringVar(value="Waiting...")
-        tk.Label(info, textvariable=self.overview_var, bg=BG_CARD, fg=FG_DIM, font=F_MONO, justify="left", anchor="w").pack(fill="x", pady=5)
+        tk.Label(info, textvariable=self.overview_var, bg=BG_CARD, fg=FG_DIM, font=F_MONO, justify="left", anchor="w", wraplength=400).pack(fill="x", pady=5)
 
     def _card(self, parent, title):
         outer = tk.Frame(parent, bg=BG_DARK)
@@ -424,9 +481,18 @@ class DashboardApp(tk.Tk):
         c.pack(fill="x", pady=3)
         return c
 
-    # ========================================================================
-    # LOGGING
-    # ========================================================================
+    def _refresh_security_monitor(self):
+        attack_color = GREEN if not self.attack_active else RED
+        det_color = {"UNKNOWN": FG_MUTED, "SUSPECTED": YELLOW, "DETECTED": RED, "NOT_DETECTED": GREEN}.get(self.detection_status, FG_MUTED)
+        cm_color = {"NOT_REQUIRED": FG_MUTED, "PENDING": YELLOW, "EXECUTING": YELLOW, "COMPLETED": GREEN, "FAILED": RED}.get(self.countermeasure_status, FG_MUTED)
+        out_color = {"REJECTED": GREEN, "CONTAINED": GREEN, "RECOVERED": GREEN, "UNRESOLVED": RED, "UNVERIFIED": FG_MUTED}.get(self.security_outcome, FG_MUTED)
+
+        self.mon_vars["attack"].set("ACTIVE" if self.attack_active else "INACTIVE")
+        self.mon_vars["detection"].set(self.detection_status)
+        self.mon_vars["countermeasure"].set(self.countermeasure_status)
+        self.mon_vars["outcome"].set(self.security_outcome)
+        self.mon_vars["affected"].set(", ".join(self.attack_targets) if self.attack_targets else "—")
+
     def log(self, tag, msg):
         self.events.append({"time": round(self.sim_time, 3), "tag": tag, "message": str(msg)})
         self.log_widget.config(state="normal")
@@ -434,26 +500,22 @@ class DashboardApp(tk.Tk):
         self.log_widget.see("end")
         self.log_widget.config(state="disabled")
 
-    def _refresh_attack_pill(self):
-        if self.attack_active:
-            self.attack_pill_var.set(f"● {self.attack_type} ACTIVE")
-            self.attack_pill.config(fg=RED)
-        else:
-            self.attack_pill_var.set("● NO ATTACK")
-            self.attack_pill.config(fg=GREEN)
-
     # ========================================================================
-    # STOP ATTACK
+    # NETWORK MODEL
     # ========================================================================
-    def _stop_attack_from_ui(self):
-        if not self.attack_active:
-            return
-        self.attack_active = False
-        self.jamming_active = False
-        self.attack_ended_at = self.sim_time
-        self.attack_type = "NONE"
-        self._refresh_attack_pill()
-        self.log("ATK", "Attack stopped by operator.")
+    def _get_network_model(self):
+        if HAS_SIMULATION and self.sim_network is not None:
+            return self.sim_network
+        # Fallback stub
+        class _CfgNet:
+            communication_range_m = 200.0
+        class _Cfg:
+            network = _CfgNet()
+        class _Net:
+            config = _Cfg()
+            def evaluate_all_links(self):
+                return []
+        return _Net()
 
     # ========================================================================
     # ATTACK LAUNCH
@@ -468,142 +530,192 @@ class DashboardApp(tk.Tk):
         self._launch_attack(atk, nodes)
 
     def _launch_attack(self, atk: str, target_nodes: List[str]):
-        if atk not in self.attack_registry:
-            self.log("ERR", f"Unknown attack type: {atk}")
-            return
-
         self.log("ATK", f"Launching {atk} against {len(target_nodes)} UAVs.")
-        self.attack_registry[atk]["launches"] += 1
+        self.attack_registry.launch(atk)
         self.attack_started_at = self.sim_time
         self.attack_ended_at = None
-        self.metrics.attack_attempts += 1
+        self.attack_targets = target_nodes
+        self.attack_type = atk
 
-        before_pdr = (
-            self.metrics.packets_received / self.metrics.packets_sent
-            if self.metrics.packets_sent else 0.94
-        )
+        # Reset attack window
+        self.attack_window = AttackWindow()
+        # Seed pre-attack with current global counters
+        self.attack_window.pre = {
+            "sent": self.metrics.packets_sent,
+            "recv": self.metrics.packets_received,
+            "drop": self.metrics.packets_dropped,
+        }
+
+        # Reset security monitor
+        self.detection_status = "UNKNOWN"
+        self.countermeasure_status = "NOT_REQUIRED"
+        self.security_outcome = "UNVERIFIED"
+        self._refresh_security_monitor()
 
         if atk == "JAMMING":
-            config = AttackConfiguration(
-                attack_type=AttackType.JAMMING, scenario_id="SAR-JAM-001",
-                severity=AttackSeverity.HIGH, duration_seconds=60.0,
-                target_count=len(target_nodes), enabled=True,
-            )
-            context = {
-                "network_model": self._get_network_model(),
-                "nodes": target_nodes,
-                "duration_seconds": 60.0,
-                "baseline_pdr": before_pdr,
-            }
-            try:
-                attack = JammingAttack(config, context)
-                result = attack.run()
-                data = result["execution_output"]
-                outcome = attack.get_result()
-                self.attack_registry[atk]["detections"] += outcome.detected_events
-                self.attack_registry[atk]["rejections"] += outcome.rejected_attempts or 0
-                self.metrics.attacks_detected += outcome.detected_events
-                self.metrics.attacks_rejected += outcome.rejected_attempts or 0
-                self.jamming_active = True
+            self.attack_registry.record_attempts(atk, len(target_nodes))
+            # Use real network model if available
+            if HAS_SIMULATION and self.sim_network is not None:
+                # Real jamming: reduce communication range
+                cfg = self.sim_network.config.network
+                old = cfg.communication_range_m
+                cfg.communication_range_m = 50.0
+                self.attack_window.during["jamming_range"] = 50.0
+                self.attack_window.post["jamming_original"] = old
                 self.attack_active = True
-                self.attack_type = "JAMMING"
-                self._refresh_attack_pill()
-                self.log("SEC", f"Jamming active. PDR {data['baseline_pdr']:.1%} → {data['degraded_pdr']:.1%}.")
-                self.attack_trace.append({"attack": "JAMMING", "time": self.sim_time, "detections": outcome.detected_events, "rejections": outcome.rejected_attempts or 0})
-            except Exception as e:
-                self.log("ERR", f"Jamming failed: {e}")
+                self.detection_status = "SUSPECTED"
+                self.countermeasure_status = "PENDING"
+                self.log("SEC", "Jamming active: range 200m → 50m (real NetworkModel)")
+                self._refresh_security_monitor()
+            else:
+                self.attack_active = True
+                self.detection_status = "UNVERIFIED"
+                self.countermeasure_status = "NOT_REQUIRED"
+                self.security_outcome = "UNVERIFIED"
+                self.log("SEC", "Jamming active — no real network model available.")
+                self._refresh_security_monitor()
 
         elif atk == "REPLAY":
             if not self.sessions:
                 self.log("ERR", "No active sessions to replay.")
                 return
-            config = AttackConfiguration(
-                attack_type=AttackType.REPLAY, scenario_id="SAR-REPLAY-001",
-                severity=AttackSeverity.HIGH, duration_seconds=60.0,
-                target_count=1, enabled=True,
-            )
-            context = {"sessions": self.sessions}
+            self.attack_registry.record_attempts(atk, 1)
+            sess = next(iter(self.sessions.values()))
+            if sess.last_envelope is None:
+                self.log("ERR", "No prior message to replay.")
+                return
             try:
-                attack = ReplayAttack(config, context)
-                result = attack.run()
-                data = result["execution_output"]
-                outcome = attack.get_result()
-                self.attack_registry[atk]["detections"] += outcome.detected_events
-                self.attack_registry[atk]["rejections"] += outcome.rejected_attempts or 0
-                self.metrics.attacks_detected += outcome.detected_events
-                self.metrics.attacks_rejected += outcome.rejected_attempts or 0
+                sess.receiver.decrypt_message(sess.last_envelope)
+                # Should not happen
                 self.attack_active = True
-                self.attack_type = "REPLAY"
-                self._refresh_attack_pill()
-                if data["replay_detected"]:
-                    self.log("SEC", f"Replay of {data['message_id'][:8]}... rejected.")
-                else:
-                    self.log("ERR", "Replay ACCEPTED (security failure).")
-                self.attack_trace.append({"attack": "REPLAY", "time": self.sim_time, "detections": outcome.detected_events, "rejections": outcome.rejected_attempts or 0})
+                self.detection_status = "NOT_DETECTED"
+                self.security_outcome = "UNRESOLVED"
+                self.log("ERR", "Replay ACCEPTED (security failure).")
+            except SecureChannelReplayError:
+                self.attack_registry.record_detection(atk, 1)
+                self.attack_registry.record_rejection(atk, 1)
+                self.detection_status = "DETECTED"
+                self.security_outcome = "REJECTED"
+                self.log("SEC", f"Replay of {sess.last_envelope.message_id[:8]}... detected and rejected.")
+                # Auto-countermeasure: rekey affected session
+                self._attempt_session_rekey(sess)
             except Exception as e:
                 self.log("ERR", f"Replay failed: {e}")
+            self._refresh_security_monitor()
 
         elif atk == "SPOOFING":
-            config = AttackConfiguration(
-                attack_type=AttackType.SPOOFING, scenario_id="SAR-SPOOF-001",
-                severity=AttackSeverity.HIGH, duration_seconds=60.0,
-                target_count=len(target_nodes), enabled=True,
-            )
-            context = {"authentication_server": self.as_server, "nodes": target_nodes, "spoof_count": 1}
+            self.attack_registry.record_attempts(atk, len(target_nodes))
             try:
-                attack = SpoofingAttack(config, context)
+                from attacks.spoofing import SpoofingAttack
+                config = AttackConfiguration(
+                    attack_type=AttackType.SPOOFING, scenario_id="SAR-SPOOF-001",
+                    severity=AttackSeverity.HIGH, duration_seconds=60.0,
+                    target_count=len(target_nodes), enabled=True,
+                )
+                ctx = {"authentication_server": self.as_server, "nodes": target_nodes, "spoof_count": 1}
+                attack = SpoofingAttack(config, ctx)
                 result = attack.run()
                 data = result["execution_output"]
                 outcome = attack.get_result()
-                self.attack_registry[atk]["detections"] += outcome.detected_events
-                self.attack_registry[atk]["rejections"] += outcome.rejected_attempts or 0
-                self.metrics.attacks_detected += outcome.detected_events
-                self.metrics.attacks_rejected += outcome.rejected_attempts or 0
-                self.attack_active = True
-                self.attack_type = "SPOOFING"
-                self._refresh_attack_pill()
-                if data["total_accepted"] == 0:
-                    self.log("SEC", f"Spoofing: all {data['total_attempts']} forged identities rejected.")
+                rejected = outcome.rejected_attempts or 0
+                accepted = data["total_accepted"]
+                self.attack_registry.record_rejection(atk, rejected)
+                self.attack_registry.record_detection(atk, rejected)
+                if accepted == 0:
+                    self.detection_status = "DETECTED"
+                    self.security_outcome = "REJECTED"
+                    self.log("SEC", f"Spoofing: {rejected}/{data['total_attempts']} forged identities rejected by CA.")
                 else:
-                    self.log("ERR", f"Spoofing: {data['total_accepted']} ACCEPTED (security failure).")
-                self.attack_trace.append({"attack": "SPOOFING", "time": self.sim_time, "detections": outcome.detected_events, "rejections": outcome.rejected_attempts or 0})
+                    self.detection_status = "NOT_DETECTED"
+                    self.security_outcome = "UNRESOLVED"
+                    self.log("ERR", f"Spoofing: {accepted} accepted (security failure).")
+                self.attack_active = True
             except Exception as e:
                 self.log("ERR", f"Spoofing failed: {e}")
+            self._refresh_security_monitor()
 
         elif atk == "DOS":
-            config = AttackConfiguration(
-                attack_type=AttackType.DOS, scenario_id="SAR-DOS-001",
-                severity=AttackSeverity.HIGH, duration_seconds=60.0,
-                target_count=1, enabled=True,
-            )
-            context = {"authentication_server": self.as_server, "nodes": target_nodes, "intensity": 0.5, "duration_seconds": 60.0}
+            self.attack_registry.record_attempts(atk, 1)
             try:
-                attack = DoSAttack(config, context)
+                from attacks.dos import DoSAttack
+                config = AttackConfiguration(
+                    attack_type=AttackType.DOS, scenario_id="SAR-DOS-001",
+                    severity=AttackSeverity.HIGH, duration_seconds=60.0,
+                    target_count=1, enabled=True,
+                )
+                ctx = {"authentication_server": self.as_server, "nodes": target_nodes, "intensity": 0.5, "duration_seconds": 60.0}
+                attack = DoSAttack(config, ctx)
                 result = attack.run()
                 data = result["execution_output"]
-                outcome = attack.get_result()
-                self.attack_registry[atk]["detections"] += outcome.detected_events
-                self.attack_registry[atk]["rejections"] += outcome.rejected_attempts or 0
-                self.metrics.attacks_detected += outcome.detected_events
-                self.metrics.attacks_rejected += outcome.rejected_attempts or 0
+                rejected = data["attempts_rejected"]
+                total = data["total_attempts_sent"]
+                self.attack_registry.record_attempts(atk, total)
+                self.attack_registry.record_rejection(atk, rejected)
+                self.attack_registry.record_detection(atk, rejected)
+                if rejected > 0:
+                    self.detection_status = "DETECTED"
+                    self.security_outcome = "REJECTED"
+                    self.log("SEC", f"DoS: {rejected}/{total} requests rejected by rate limiter.")
+                else:
+                    self.detection_status = "NOT_DETECTED"
+                    self.log("ERR", "DoS: no rejections observed.")
                 self.attack_active = True
-                self.attack_type = "DOS"
-                self._refresh_attack_pill()
-                self.log("SEC", f"DoS: {data['attempts_rejected']} of {data['total_attempts_sent']} rejected.")
-                self.attack_trace.append({"attack": "DOS", "time": self.sim_time, "detections": outcome.detected_events, "rejections": outcome.rejected_attempts or 0})
             except Exception as e:
                 self.log("ERR", f"DoS failed: {e}")
+            self._refresh_security_monitor()
 
-    def _get_network_model(self):
-        class _CfgNet:
-            communication_range_m = 200.0
-        class _Cfg:
-            network = _CfgNet()
-        class _Net:
-            config = _Cfg()
-            def evaluate_all_links(self):
-                return []
-        return _Net()
+    def _attempt_session_rekey(self, sess: Session):
+        """Attempt cryptographic countermeasure: re-establish secure session."""
+        self.countermeasure_status = "EXECUTING"
+        self._refresh_security_monitor()
+        try:
+            a, b = sess.initiator, sess.responder
+            sid = sess.session_id
+            salt = secrets.token_bytes(32)
+            start = time.perf_counter()
+            key_a = self.uavs[a].uav.derive_session_key(self.uavs[b].uav.get_ecdh_public_key(), salt, sid)
+            key_b = self.uavs[b].uav.derive_session_key(self.uavs[a].uav.get_ecdh_public_key(), salt, sid)
+            self.metrics.ecdh_ms.append((time.perf_counter() - start) * 1000)
+
+            if key_a != key_b:
+                raise RuntimeError("Key mismatch")
+
+            new_sender = SecureChannel(sid, a, b, key_a)
+            new_receiver = SecureChannel(sid, b, a, key_b)
+
+            # Replace old channels
+            sess.sender.close()
+            sess.receiver.close()
+            sess.sender = new_sender
+            sess.receiver = new_receiver
+            sess.last_envelope = None
+
+            self.countermeasure_status = "COMPLETED"
+            self.security_outcome = "RECOVERED"
+            self.attack_registry.record_mitigation("REPLAY", True)
+            self.log("SES", f"Countermeasure: session {sid} rekeyed via ECDH/HKDF.")
+        except Exception as e:
+            self.countermeasure_status = "FAILED"
+            self.security_outcome = "UNRESOLVED"
+            self.attack_registry.record_mitigation("REPLAY", False)
+            self.log("ERR", f"Countermeasure failed: {e}")
+        self._refresh_security_monitor()
+
+    def _stop_attack_from_ui(self):
+        if not self.attack_active:
+            return
+        self.attack_active = False
+        self.attack_ended_at = self.sim_time
+
+        # If jamming, restore range
+        if self.attack_type == "JAMMING" and HAS_SIMULATION and self.sim_network is not None:
+            if "jamming_original" in self.attack_window.post:
+                self.sim_network.config.network.communication_range_m = self.attack_window.post["jamming_original"]
+                self.log("SEC", "Jamming stopped: communication range restored.")
+
+        self.attack_type = "NONE"
+        self._refresh_security_monitor()
+        self.log("ATK", "Attack stopped by operator.")
 
     # ========================================================================
     # BUTTON STATE
@@ -700,6 +812,7 @@ class DashboardApp(tk.Tk):
     def _update_overview(self):
         pdr = self.metrics.packets_received / self.metrics.packets_sent if self.metrics.packets_sent else 0
         total_energy = self.metrics.e_tx_j + self.metrics.e_rx_j + self.metrics.e_proc_j + self.metrics.e_idle_j
+
         self.overview_var.set(
             f"UAVs:       {len(self.uavs)}\n"
             f"Sessions:   {len(self.sessions)}\n"
@@ -738,6 +851,19 @@ class DashboardApp(tk.Tk):
                     role=role
                 )
                 self.uavs[uid] = du
+
+            # Try to initialize real SimulationEngine population
+            if HAS_SIMULATION:
+                try:
+                    cfg = create_default_simulation_config()
+                    self.sim_context = create_simulation_context("NORMAL", 0, count)
+                    self.sim_population = UAVPopulation(cfg, self.sim_context, random_seed=self.seed)
+                    self.sim_population.initialize()
+                    self.sim_network = NetworkModel(cfg, self.sim_context, self.sim_population, random_seed=self.seed + 1)
+                    self.log("SYS", "Real NetworkModel initialized.")
+                except Exception as e:
+                    self.log("SYS", f"NetworkModel unavailable: {e}")
+
             self._update_selectors()
             self._refresh_table()
             self._refresh_topology()
@@ -813,9 +939,6 @@ class DashboardApp(tk.Tk):
         if a == b: return
         if a not in self.uavs or b not in self.uavs: return
         if not (self.uavs[a].ticketed and self.uavs[b].ticketed): return
-        if self.uavs[a].battery <= 0 or self.uavs[b].battery <= 0:
-            self.log("ERR", "Cannot pair a UAV with 0% battery.")
-            return
 
         for s in self.sessions.values():
             if {s.initiator, s.responder} == {a, b}:
@@ -831,13 +954,8 @@ class DashboardApp(tk.Tk):
             salt = secrets.token_bytes(32)
             key_a = self.uavs[a].uav.derive_session_key(self.uavs[b].uav.get_ecdh_public_key(), salt, sid)
             key_b = self.uavs[b].uav.derive_session_key(self.uavs[a].uav.get_ecdh_public_key(), salt, sid)
-
             self.metrics.ecdh_ms.append((time.perf_counter() - start) * 1000)
             self.metrics.record_processing(self.metrics.ecdh_ms[-1])
-
-            start_hkdf = time.perf_counter()
-            self.metrics.hkdf_ms.append((time.perf_counter() - start_hkdf) * 1000)
-            self.metrics.record_processing(self.metrics.hkdf_ms[-1])
 
             if key_a != key_b: raise RuntimeError("Key mismatch")
 
@@ -858,7 +976,7 @@ class DashboardApp(tk.Tk):
         self._update_buttons()
 
     def auto_sessions(self):
-        ids = sorted([u for u, v in self.uavs.items() if v.ticketed and not v.revoked and v.battery > 0])
+        ids = sorted([u for u, v in self.uavs.items() if v.ticketed and not v.revoked])
         for i in range(0, len(ids) - 1, 2):
             self.init_combo.set(ids[i])
             self.resp_combo.set(ids[i+1])
@@ -919,15 +1037,17 @@ class DashboardApp(tk.Tk):
         self.finished = False
         self.attack_active = False
         self.attack_type = "NONE"
-        self.jamming_active = False
         self.attack_started_at = None
         self.attack_ended_at = None
-        for k in self.attack_registry:
-            self.attack_registry[k] = {"launches": 0, "detections": 0, "rejections": 0}
-        self.attack_trace.clear()
+        self.attack_targets = []
+        self.detection_status = "UNKNOWN"
+        self.countermeasure_status = "NOT_REQUIRED"
+        self.security_outcome = "UNVERIFIED"
+        self.attack_registry.reset()
+        self.attack_window = AttackWindow()
         self.status_var.set("RUNNING")
         self.log("SYS", f"Mission {self.mission_id} started.")
-        self._refresh_attack_pill()
+        self._refresh_security_monitor()
         self._update_buttons()
         threading.Thread(target=self._timer_loop, daemon=True).start()
 
@@ -962,13 +1082,20 @@ class DashboardApp(tk.Tk):
         self.tickets.clear()
         self.attack_active = False
         self.attack_type = "NONE"
-        self.jamming_active = False
         self.attack_started_at = None
         self.attack_ended_at = None
-        for k in self.attack_registry:
-            self.attack_registry[k] = {"launches": 0, "detections": 0, "rejections": 0}
-        self.attack_trace.clear()
-        self._refresh_attack_pill()
+        self.attack_targets = []
+        self.detection_status = "UNKNOWN"
+        self.countermeasure_status = "NOT_REQUIRED"
+        self.security_outcome = "UNVERIFIED"
+        self.attack_registry.reset()
+        self.attack_window = AttackWindow()
+
+        # Restore jamming range if needed
+        if self.sim_network is not None:
+            self.sim_network.config.network.communication_range_m = 200.0
+
+        self._refresh_security_monitor()
         self._refresh_table()
         self._refresh_topology()
         self.status_var.set("READY")
@@ -997,12 +1124,7 @@ class DashboardApp(tk.Tk):
                         and self.attack_ended_at is None
                         and self.sim_time - self.attack_started_at >= ATTACK_AUTO_STOP_S
                     ):
-                        self.attack_active = False
-                        self.jamming_active = False
-                        self.attack_ended_at = self.sim_time
-                        self.attack_type = "NONE"
-                        self._refresh_attack_pill()
-                        self.log("ATK", "Attack duration expired (auto-stop).")
+                        self._stop_attack_from_ui()
                 last = now
             time.sleep(0.1)
 
@@ -1039,7 +1161,8 @@ class DashboardApp(tk.Tk):
         self.after(100, self._physics_loop)
 
     def _transmit_all(self):
-        delivery_prob = 0.40 if self.jamming_active else 0.95
+        # If jamming is active, use reduced delivery
+        delivery_prob = 0.40 if (self.attack_active and self.attack_type == "JAMMING") else 0.95
 
         for sess in list(self.sessions.values()):
             if not sess.sender.is_active(): continue
@@ -1061,6 +1184,21 @@ class DashboardApp(tk.Tk):
                 latency = random.uniform(10, 40) if delivered else None
                 self.metrics.packets_sent += 1
                 if latency: self.metrics.latencies.append(latency)
+
+                # Track in attack windows
+                if self.attack_started_at is not None:
+                    if self.attack_ended_at is None:
+                        self.attack_window.during["sent"] = self.attack_window.during.get("sent", 0) + 1
+                        if delivered:
+                            self.attack_window.during["recv"] = self.attack_window.during.get("recv", 0) + 1
+                        else:
+                            self.attack_window.during["drop"] = self.attack_window.during.get("drop", 0) + 1
+                    else:
+                        self.attack_window.post["sent"] = self.attack_window.post.get("sent", 0) + 1
+                        if delivered:
+                            self.attack_window.post["recv"] = self.attack_window.post.get("recv", 0) + 1
+                        else:
+                            self.attack_window.post["drop"] = self.attack_window.post.get("drop", 0) + 1
 
                 self.uavs[sess.initiator].battery = max(0.0, self.uavs[sess.initiator].battery - 0.001)
                 self.metrics.record_tx(0.001)
@@ -1095,13 +1233,27 @@ class DashboardApp(tk.Tk):
         out = RUNS_DIR / self.mission_id
         out.mkdir(parents=True, exist_ok=True)
 
+        # Determine condition
+        attack_types_used = [a for a, d in self.attack_registry.data.items() if d["launches"] > 0]
+        if not attack_types_used:
+            experimental_condition = "BASELINE"
+        elif len(attack_types_used) == 1:
+            experimental_condition = attack_types_used[0]
+        else:
+            experimental_condition = "MIXED_ATTACK"
+
         config = {
             "mission_id": self.mission_id,
-            "scenario": self.scen_combo.get(),
+            "initial_condition": "NORMAL",
+            "experimental_condition": experimental_condition,
+            "scenario_dropdown": self.scen_combo.get(),
             "repetition": self.rep_combo.get(),
             "uav_count": len(self.uavs),
             "duration_s": self.sim_time,
             "seed": self.seed,
+            "attack_start_s": self.attack_started_at,
+            "attack_end_s": self.attack_ended_at,
+            "completion_status": self.status_var.get(),
         }
         (out / "config.json").write_text(json.dumps(config, indent=4))
 
@@ -1134,27 +1286,27 @@ class DashboardApp(tk.Tk):
             w.writerow(["E_processing", self.metrics.e_proc_j, "J"])
             w.writerow(["E_idle", self.metrics.e_idle_j, "J"])
             w.writerow(["Total Energy", total_energy, "J"])
-            w.writerow(["E_rx_packets", self.metrics.packets_received, "packets"])
-            w.writerow(["E_rx_per_packet", self.metrics.e_rx_j / self.metrics.packets_received if self.metrics.packets_received else 0, "J"])
-            w.writerow(["E_rx_total", self.metrics.e_rx_j, "J"])
+            # Pre/during/post attack windows
+            for phase, data in [("pre", self.attack_window.pre), ("during", self.attack_window.during), ("post", self.attack_window.post)]:
+                sent = data.get("sent", 0)
+                recv = data.get("recv", 0)
+                drop = data.get("drop", 0)
+                w.writerow([f"PDR_{phase}", recv/sent if sent else 0, "ratio"])
+                w.writerow([f"Packets_{phase}_sent", sent, "count"])
+                w.writerow([f"Packets_{phase}_recv", recv, "count"])
+                w.writerow([f"Packets_{phase}_drop", drop, "count"])
 
         security = {
-            "scenario": self.scen_combo.get(),
-            "attacks": {
-                atk: {
-                    "launches": data["launches"],
-                    "detections": data["detections"],
-                    "rejections": data["rejections"],
-                }
-                for atk, data in self.attack_registry.items()
-                if data["launches"] > 0
-            },
-            "totals": {
-                "launches": sum(d["launches"] for d in self.attack_registry.values()),
-                "detections": sum(d["detections"] for d in self.attack_registry.values()),
-                "rejections": sum(d["rejections"] for d in self.attack_registry.values()),
-            },
-            "trace": self.attack_trace[:100],
+            "initial_condition": "NORMAL",
+            "experimental_condition": experimental_condition,
+            "attack_start_s": self.attack_started_at,
+            "attack_end_s": self.attack_ended_at,
+            "detection_status": self.detection_status,
+            "countermeasure_status": self.countermeasure_status,
+            "security_outcome": self.security_outcome,
+            "affected_uavs": self.attack_targets,
+            "attacks": self.attack_registry.data,
+            "trace": self.attack_registry.trace[:200],
         }
         (out / "security.json").write_text(json.dumps(security, indent=4))
         (out / "events.json").write_text(json.dumps(self.events, indent=4))
@@ -1216,7 +1368,7 @@ class DashboardApp(tk.Tk):
         ):
             return
         self.campaign_stop_requested = True
-        self.log("SYS", "⏸ Campaign stop requested — finishing current run, then saving state.")
+        self.log("SYS", "⏸ Campaign stop requested — finishing current run.")
 
     def _campaign_dir(self, population: int, condition: str, rep: int) -> Path:
         return RUNS_DIR / f"{population}UAV_{condition}_R{rep:02d}"
@@ -1247,192 +1399,157 @@ class DashboardApp(tk.Tk):
         self.pop_combo.set(str(population))
         self.scen_combo.set(condition)
         self.rep_combo.set(f"R{rep:02d}")
+        self.seed = RANDOM_SEEDS[rep - 1] if rep <= len(RANDOM_SEEDS) else 2001
 
         self.uavs.clear()
         self.sessions.clear()
         self.tickets.clear()
+        
+        # Set the population count BEFORE populating (this is what "self.pop" was)
+        self.pop_combo.set(str(population))
         self.populate_fleet()
 
+        # Register all
         self.register_all()
+        # Ticket all
         self.ticket_all()
+        # Create sessions
         self.auto_sessions()
 
+        # Start mission
         self.start_mission()
 
-        timeout = time.time() + 400
-        while time.time() < timeout:
-            if not self.running and self.finished:
-                break
-            time.sleep(0.5)
+        # For attack conditions, schedule the attack
+        if condition != "BASELINE":
+            # Wait for a few seconds into the mission, then launch
+            def _delayed_attack():
+                delay = 30  # launch at t=30s
+                import time as _t
+                while self.sim_time < delay and self.running:
+                    _t.sleep(0.5)
+                if not self.running:
+                    return
+                nodes = list(self.uavs.keys())
+                try:
+                    self._launch_attack(condition, nodes)
+                except Exception as e:
+                    self.log("ERR", f"Campaign attack failed: {e}")
 
+            threading.Thread(target=_delayed_attack, daemon=True).start()
+
+        # Wait for mission to finish (DURATION seconds, or stopped)
+        import time as _t
+        while self.running:
+            _t.sleep(0.5)
+
+        # Ensure results saved
         if not self.finished:
-            self.log("ERR", f"Timeout on {population}UAV {condition} R{rep:02d}")
-            return False
+            self.finished = True
+            self.save_results()
 
+        # Verify output validity
         out_dir = self._campaign_dir(population, condition, rep)
-        if self._campaign_is_valid(out_dir):
-            self.log("SYS", f"✅ {out_dir.name} VALID")
-            return True
+        # Rename the mission dir to the campaign dir if needed
+        if not out_dir.exists():
+            src = RUNS_DIR / self.mission_id
+            if src.exists():
+                try:
+                    src.rename(out_dir)
+                except Exception:
+                    pass
 
-        self.log("ERR", f"❌ {out_dir.name} INVALID")
-        return False
+        valid = self._campaign_is_valid(out_dir)
+        self.log("SYS", f"═══ Finished {population}UAV {condition} R{rep:02d} "
+                        f"({'VALID' if valid else 'INVALID'}) ═══")
+        return valid
 
     def _run_experiment_campaign(self):
-        if self.running or self.campaign_running:
-            messagebox.showerror("Busy", "A mission or campaign is already running.")
+        if self.campaign_running:
+            return
+        if not self.uavs:
+            self.log("ERR", "Populate a fleet before running the campaign.")
             return
 
-        state = self._load_campaign_state()
-        completed_set = set(state.get("completed", []))
-        skipped_set = set(state.get("skipped", []))
-        failed_set = set(state.get("failed", []))
-
-        total = len(CAMPAIGN_POPULATIONS) * len(CAMPAIGN_CONDITIONS) * CAMPAIGN_REPETITIONS
-        remaining = total - len(completed_set) - len(skipped_set)
-
-        if not messagebox.askyesno(
-            "Run Campaign",
-            f"Total runs: {total}\n"
-            f"Already complete: {len(completed_set)}\n"
-            f"Already skipped (valid): {len(skipped_set)}\n"
-            f"Remaining: {remaining}\n\n"
-            "Continue?"
-        ):
-            return
-
-        self.btn_campaign.config(state="disabled")
-        self.btn_stop_campaign.config(state="normal")
-        self.btn_resume_campaign.config(state="disabled")
         self.campaign_running = True
         self.campaign_stop_requested = False
         self._update_buttons()
 
-        self.log_widget.config(state="normal")
-        self.log_widget.delete("1.0", "end")
-        self.log_widget.config(state="disabled")
+        # Load or initialize campaign state
+        state = self._load_campaign_state()
+        completed: List[str] = state.get("completed", [])
+        skipped: List[str] = state.get("skipped", [])
 
-        def _worker():
-            campaign_start = time.time()
-            counter = 0
-            completed = 0
-            failed = 0
-            skipped = 0
-            results: List[Tuple[str, str]] = []
-            stopped_early = False
+        total = len(CAMPAIGN_POPULATIONS) * len(CAMPAIGN_CONDITIONS) * CAMPAIGN_REPETITIONS
+        self.log("SYS", f"Campaign start — {total} total runs.")
 
+        def _campaign_worker():
             try:
                 for population in CAMPAIGN_POPULATIONS:
                     for condition in CAMPAIGN_CONDITIONS:
                         for rep in range(1, CAMPAIGN_REPETITIONS + 1):
-                            counter += 1
-                            out_dir = self._campaign_dir(population, condition, rep)
-                            key = out_dir.name
-
                             if self.campaign_stop_requested:
-                                stopped_early = True
-                                break
+                                self.log("SYS", "Campaign stopped by user.")
+                                return
 
-                            self.log("SYS", f"[{counter}/{total}] {key}")
+                            key = f"{population}_{condition}_R{rep:02d}"
+                            out_dir = self._campaign_dir(population, condition, rep)
 
-                            if key in completed_set or key in skipped_set:
-                                self.log("SYS", "    SKIP (from previous session)")
-                                skipped += 1
-                                results.append((key, "SKIPPED"))
+                            if key in completed and self._campaign_is_valid(out_dir):
+                                self.log("SYS", f"Skipping {key} (already valid).")
+                                continue
+                            if key in skipped and self._campaign_is_valid(out_dir):
+                                self.log("SYS", f"Skipping {key} (previously skipped).")
                                 continue
 
-                            if self._campaign_is_valid(out_dir):
-                                self.log("SYS", "    SKIP (valid data on disk)")
-                                skipped += 1
-                                skipped_set.add(key)
-                                results.append((key, "SKIPPED"))
-                                self._save_campaign_state({
-                                    "completed": sorted(completed_set),
-                                    "skipped": sorted(skipped_set),
-                                    "failed": sorted(failed_set),
-                                })
-                                continue
+                            ok = self._run_single_experiment(population, condition, rep)
+                            if ok:
+                                if key not in completed:
+                                    completed.append(key)
+                            else:
+                                if key not in skipped:
+                                    skipped.append(key)
 
-                            try:
-                                success = self._run_single_experiment(population, condition, rep)
-                                if success:
-                                    completed += 1
-                                    completed_set.add(key)
-                                    results.append((key, "COMPLETED"))
-                                else:
-                                    failed += 1
-                                    failed_set.add(key)
-                                    results.append((key, "FAILED"))
-                            except Exception as e:
-                                failed += 1
-                                failed_set.add(key)
-                                results.append((key, "FAILED"))
-                                self.log("ERR", f"    {key} crashed: {e}")
-
+                            # Persist state after each run
                             self._save_campaign_state({
-                                "completed": sorted(completed_set),
-                                "skipped": sorted(skipped_set),
-                                "failed": sorted(failed_set),
+                                "completed": completed,
+                                "skipped": skipped,
+                                "total": total,
+                                "last_updated": datetime.now(timezone.utc).isoformat(),
                             })
 
-                        if stopped_early:
-                            break
-                    if stopped_early:
-                        break
+                self.log("SYS", f"Campaign complete — {len(completed)} valid, "
+                                f"{len(skipped)} skipped/invalid.")
+            except Exception as e:
+                self.log("ERR", f"Campaign error: {e}")
             finally:
-                elapsed = time.time() - campaign_start
-                summary_file = SUMMARY_DIR / f"campaign_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-                SUMMARY_DIR.mkdir(parents=True, exist_ok=True)
-
-                summary = {
-                    "started_at": datetime.fromtimestamp(campaign_start).isoformat(),
-                    "finished_at": datetime.now().isoformat(),
-                    "elapsed_seconds": elapsed,
-                    "total": total,
-                    "completed": completed,
-                    "failed": failed,
-                    "skipped": skipped,
-                    "stopped_early": stopped_early,
-                    "remaining": total - len(completed_set) - len(skipped_set),
-                    "runs": [{"dir": d, "status": s} for d, s in results],
-                }
-                summary_file.write_text(json.dumps(summary, indent=4))
-
-                self.log("SYS", "═══════════════════════════════════════════")
-                self.log("SYS", f"CAMPAIGN {'STOPPED' if stopped_early else 'COMPLETE'}")
-                self.log("SYS", f"  Completed this session: {completed}")
-                self.log("SYS", f"  Failed this session:    {failed}")
-                self.log("SYS", f"  Skipped this session:   {skipped}")
-                self.log("SYS", f"  Remaining:              {summary['remaining']}")
-                self.log("SYS", f"  Elapsed:                {elapsed/3600:.2f} hours")
-                self.log("SYS", f"  Summary:                {summary_file}")
-                self.log("SYS", "═══════════════════════════════════════════")
-
                 self.campaign_running = False
                 self.campaign_stop_requested = False
-                self.btn_campaign.config(state="normal")
-                self.btn_stop_campaign.config(state="disabled")
+                self._save_campaign_state({
+                    "completed": completed,
+                    "skipped": skipped,
+                    "total": total,
+                    "last_updated": datetime.now(timezone.utc).isoformat(),
+                })
+                try:
+                    self.after(0, self._update_buttons)
+                except Exception:
+                    pass
 
-                if summary["remaining"] > 0:
-                    self.campaign_resume_available = True
-                    self.btn_resume_campaign.config(state="normal")
-                    messagebox.showinfo(
-                        "Campaign Paused",
-                        f"Campaign stopped with {summary['remaining']} runs remaining.\n\n"
-                        "Click '▶ Resume Campaign' to continue."
-                    )
-                else:
-                    self.campaign_resume_available = False
-                    self.btn_resume_campaign.config(state="disabled")
-                    messagebox.showinfo(
-                        "Campaign Complete",
-                        f"All 125 runs finished.\n\nSummary: {summary_file}"
-                    )
-
-                self._update_buttons()
-
-        self.campaign_thread = threading.Thread(target=_worker, daemon=True)
+        self.campaign_thread = threading.Thread(target=_campaign_worker, daemon=True)
         self.campaign_thread.start()
 
-if __name__ == "__main__":
+
+# ============================================================================
+# ENTRY POINT
+# ============================================================================
+def main():
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    SUMMARY_DIR.mkdir(parents=True, exist_ok=True)
+
     app = DashboardApp()
     app.mainloop()
+
+
+if __name__ == "__main__":
+    main()
